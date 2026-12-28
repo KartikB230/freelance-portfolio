@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gig 3 Fiverr Gallery Slides — Data Cleaning, SQL &amp; Visual Charts</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111a2e;
+      --surface-2: #16223a;
+      --border: #243656;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.16);
+      --sky: #38bdf8;
+      --coral: #fb7185;
+      --coral-dim: rgba(251, 113, 133, 0.16);
+      --font: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #03060c;
+      color: var(--text);
+      font-family: var(--font);
+      padding: 2rem;
+      display: grid;
+      gap: 2.5rem;
+      justify-items: center;
+    }
+    .note {
+      max-width: 1344px; width: 100%;
+      background: #0f172a; border: 1px solid var(--border); border-radius: 12px;
+      padding: 0.9rem 1.25rem; font-size: 0.92rem; color: var(--muted);
+    }
+    .note strong { color: var(--emerald); }
+    .slide {
+      width: 1344px; height: 756px;
+      background: var(--bg);
+      position: relative; overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid #1e293b;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65);
+      flex-shrink: 0;
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(148,163,184,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148,163,184,0.05) 1px, transparent 1px);
+      background-size: 42px 42px;
+    }
+    .glow-emerald {
+      position: absolute; width: 640px; height: 640px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(16,185,129,0.22), transparent 68%);
+      pointer-events: none;
+    }
+    .glow-amber {
+      position: absolute; width: 460px; height: 460px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,158,11,0.16), transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Slide 1 */
+    .s1 { display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: center; padding: 64px 72px; gap: 44px; }
+    .s1 h1 { font-size: 62px; font-weight: 800; line-height: 1.06; letter-spacing: -0.025em; }
+    .s1 h1 span { color: var(--emerald); display: block; margin-top: 6px; }
+    .s1-sub { font-size: 23px; color: var(--muted); margin: 22px 0 30px; font-weight: 500; }
+    .pill-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .pill {
+      font-size: 16px; font-weight: 600; color: #e2e8f0;
+      border: 1px solid rgba(148,163,184,0.28); background: rgba(17,26,46,0.85);
+      padding: 10px 18px; border-radius: 999px;
+    }
+    .pill-em { border-color: rgba(16,185,129,0.55); color: #a7f3d0; background: var(--emerald-dim); }
+    .ui-stack { position: relative; z-index: 2; display: grid; gap: 18px; }
+    .ui-card {
+      background: rgba(17,26,46,0.92); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px; box-shadow: 0 20px 44px rgba(0,0,0,0.45);
+    }
+    .sql-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .sql-tag { font-family: var(--mono); font-size: 13px; color: var(--amber); background: var(--amber-dim); padding: 4px 12px; border-radius: 999px; font-weight: 700; }
+    .sql-code { font-family: var(--mono); font-size: 14px; color: #cbd5e1; line-height: 1.65; }
+    .sql-kw { color: #38bdf8; font-weight: 700; }
+    .kpi-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .kpi-box { background: #0c1424; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .kpi-box small { display: block; font-size: 12px; color: var(--muted); }
+    .kpi-box strong { font-size: 20px; color: var(--emerald); font-family: var(--mono); }
+
+    /* Slide 2 */
+    .s2 { padding: 54px 64px; display: flex; flex-direction: column; justify-content: space-between; }
+    .slide-title { text-align: center; font-size: 46px; font-weight: 800; letter-spacing: -0.02em; }
+    .compare-row { display: grid; grid-template-columns: 1fr 78px 1fr; align-items: center; gap: 16px; position: relative; z-index: 2; }
+    .comp-card {
+      background: rgba(17,26,46,0.95); border: 1px solid var(--border); border-radius: 22px;
+      padding: 28px; height: 430px; display: flex; flex-direction: column;
+    }
+    .comp-card.after { border-color: rgba(16,185,129,0.5); box-shadow: 0 0 40px rgba(16,185,129,0.12); }
+    .badge {
+      display: inline-block; width: fit-content; font-size: 14px; font-weight: 800;
+      letter-spacing: 0.08em; padding: 6px 16px; border-radius: 999px; margin-bottom: 18px;
+    }
+    .badge-raw { background: var(--coral); color: #fff; }
+    .badge-clean { background: var(--emerald); color: #052e16; }
+    table.mini { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 14px; }
+    table.mini th { text-align: left; color: var(--muted); padding: 10px 8px; border-bottom: 1px solid var(--border); font-size: 12px; text-transform: uppercase; }
+    table.mini td { padding: 11px 8px; border-bottom: 1px solid rgba(36,54,86,0.65); }
+    .err { background: var(--coral-dim); color: #fda4af; border-radius: 5px; padding: 2px 6px; }
+    .warn { background: var(--amber-dim); color: #fcd34d; border-radius: 5px; padding: 2px 6px; }
+    .arrow-box { display: grid; place-items: center; }
+    .after-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .akpi { background: #0b1424; border: 1px solid rgba(16,185,129,0.3); border-radius: 12px; padding: 12px 16px; }
+    .akpi span { display: block; font-size: 12px; color: var(--muted); }
+    .akpi strong { font-size: 24px; color: var(--emerald); font-family: var(--mono); }
+    .bottom-strip { display: flex; justify-content: center; gap: 14px; }
+
+    /* Slide 3 */
+    .s3 { padding: 72px 72px 60px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; width: 100%; position: relative; z-index: 2; }
+    .feat-card {
+      background: rgba(17,26,46,0.92); border: 1px solid var(--border);
+      border-radius: 24px; padding: 38px 32px; text-align: center; position: relative;
+    }
+    .feat-num { position: absolute; top: 22px; right: 26px; font-family: var(--mono); font-size: 20px; font-weight: 800; color: var(--emerald); }
+    .feat-num.amb { color: var(--amber); }
+    .icon-circle {
+      width: 92px; height: 92px; border-radius: 50%; margin: 16px auto 26px;
+      display: grid; place-items: center;
+      background: var(--emerald-dim); border: 1.5px solid rgba(16,185,129,0.4);
+    }
+    .icon-circle.amb { background: var(--amber-dim); border-color: rgba(245,158,11,0.4); }
+    .feat-card h3 { font-size: 25px; margin-bottom: 10px; }
+    .feat-card p { font-size: 17px; color: var(--muted); line-height: 1.45; }
+    .tech-pill {
+      font-size: 18px; color: #cbd5e1; border: 1px solid rgba(16,185,129,0.35);
+      background: rgba(17,26,46,0.85); padding: 14px 36px; border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+  </style>
+</head>
+<body>
+  <div class="note">
+    <strong>Quick Capture Guide:</strong> Each slide below is sized at exactly <strong>1344 × 756 px</strong> (matching Gigs 1 &amp; 2). Open this file in Chrome/Edge, press <strong>F12</strong> → right-click each <code>&lt;section class="slide"&gt;</code> → <strong>Capture node screenshot</strong> (or press <strong>Win + Shift + S</strong>) to save all 3 crisp PNGs!
+  </div>
+
+  <!-- SLIDE 1: PRIMARY THUMBNAIL -->
+  <section id="slide-1" class="slide s1">
+    <div class="glow-emerald" style="right:-120px; top:-60px;"></div>
+    <div class="glow-amber" style="right:180px; bottom:-180px;"></div>
+
+    <div style="position:relative; z-index:2;">
+      <h1>DATA CLEANING, SQL &amp; <span>VISUAL CHARTS</span></h1>
+      <p class="s1-sub">Python &bull; CSV &bull; SQLite &bull; Analytics</p>
+      <div class="pill-row">
+        <span class="pill">Clean Data</span>
+        <span class="pill pill-em">SQL Queries</span>
+        <span class="pill">Interactive Charts</span>
+      </div>
+    </div>
+
+    <div class="ui-stack">
+      <div class="ui-card">
+        <div class="sql-bar">
+          <strong style="font-size:16px;">SQL Analytics Query</strong>
+          <span class="sql-tag">SQLite / MySQL</span>
+        </div>
+        <div class="sql-code">
+          <span class="sql-kw">SELECT</span> order_month, <span class="sql-kw">ROUND</span>(<span class="sql-kw">SUM</span>(revenue), 2)<br>
+          <span class="sql-kw">FROM</span> orders_cleaned<br>
+          <span class="sql-kw">GROUP BY</span> order_month <span class="sql-kw">ORDER BY</span> 1;
+        </div>
+      </div>
+
+      <div class="ui-card">
+        <div class="kpi-mini">
+          <div class="kpi-box"><small>Clean Orders</small><strong>132</strong></div>
+          <div class="kpi-box"><small>Revenue</small><strong>$31.3k</strong></div>
+          <div class="kpi-box"><small>Margin</small><strong style="color:var(--amber)">56.1%</strong></div>
+        </div>
+        <svg viewBox="0 0 460 155" width="100%" height="155" aria-hidden="true">
+          <line x1="20" y1="130" x2="440" y2="130" stroke="#243656" stroke-width="2"/>
+          <rect x="34" y="88" width="42" height="42" rx="6" fill="#10b981" opacity="0.8"/>
+          <rect x="102" y="72" width="42" height="58" rx="6" fill="#10b981" opacity="0.85"/>
+          <rect x="170" y="58" width="42" height="72" rx="6" fill="#10b981" opacity="0.9"/>
+          <rect x="238" y="42" width="42" height="88" rx="6" fill="#10b981" opacity="0.95"/>
+          <rect x="306" y="30" width="42" height="100" rx="6" fill="#10b981"/>
+          <rect x="374" y="18" width="42" height="112" rx="6" fill="#34d399"/>
+          <polyline points="55,104 123,90 191,78 259,64 327,52 395,38" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="55" cy="104" r="5" fill="#f59e0b"/>
+          <circle cx="123" cy="90" r="5" fill="#f59e0b"/>
+          <circle cx="191" cy="78" r="5" fill="#f59e0b"/>
+          <circle cx="259" cy="64" r="5" fill="#f59e0b"/>
+          <circle cx="327" cy="52" r="5" fill="#f59e0b"/>
+          <circle cx="395" cy="38" r="5" fill="#f59e0b"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: BEFORE -> AFTER -->
+  <section id="slide-2" class="slide grid-bg s2">
+    <div class="glow-emerald" style="right:-100px; top:120px;"></div>
+    <h2 class="slide-title">MESSY CSV TO SQL &amp; CHARTS REPORT</h2>
+
+    <div class="compare-row">
+      <div class="comp-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="badge badge-raw">RAW DATA</span>
+          <span style="font-family:var(--mono); color:var(--muted); font-size:14px;">147 Raw Rows</span>
+        </div>
+        <table class="mini">
+          <thead><tr><th>ID</th><th>Date</th><th>Region</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td>ORD-101</td><td><span class="warn">12/04/26</span></td><td>north america</td><td><span class="warn">$1,200</span></td></tr>
+            <tr><td><span class="err">ORD-101</span></td><td><span class="warn">Apr 12</span></td><td>NORTH AMERICA</td><td>USD 1200</td></tr>
+            <tr><td>ORD-102</td><td><span class="err">not-a-date</span></td><td><span class="err">N/A</span></td><td>€89.50</td></tr>
+            <tr><td>ORD-103</td><td>2026-05-01</td><td> europe </td><td><span class="err">TBD</span></td></tr>
+            <tr><td>ORD-104</td><td>05-14-2026</td><td>(blank)</td><td><span class="err">-$49</span></td></tr>
+            <tr><td>ORD-105</td><td>2026-06-02</td><td>asia-pacific</td><td>  450  </td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="arrow-box">
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+          <path d="M10 32h42M38 18l14 14-14 14" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="comp-card after">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="badge badge-clean">CLEAN INSIGHTS</span>
+          <span style="font-family:var(--mono); color:#6ee7b7; font-size:14px;">5 SQL Queries</span>
+        </div>
+        <div class="after-kpis">
+          <div class="akpi"><span>Verified Clean Orders</span><strong>132</strong></div>
+          <div class="akpi"><span>Data Fixes Applied</span><strong style="color:var(--amber)">328</strong></div>
+        </div>
+        <div style="display:grid; grid-template-columns:1.2fr 0.8fr; gap:14px; align-items:center; flex:1;">
+          <svg viewBox="0 0 240 165" width="100%" height="165" aria-hidden="true">
+            <rect x="14" y="96" width="28" height="54" rx="5" fill="#10b981" opacity="0.82"/>
+            <rect x="58" y="76" width="28" height="74" rx="5" fill="#10b981" opacity="0.9"/>
+            <rect x="102" y="54" width="28" height="96" rx="5" fill="#10b981"/>
+            <rect x="146" y="36" width="28" height="114" rx="5" fill="#34d399"/>
+            <rect x="190" y="20" width="28" height="130" rx="5" fill="#38bdf8"/>
+            <line x1="6" y1="150" x2="230" y2="150" stroke="#243656" stroke-width="2"/>
+          </svg>
+          <svg viewBox="0 0 160 160" width="100%" height="150" aria-hidden="true">
+            <circle cx="80" cy="80" r="54" fill="none" stroke="#1e293b" stroke-width="20"/>
+            <circle cx="80" cy="80" r="54" fill="none" stroke="#10b981" stroke-width="20" stroke-dasharray="135 340" transform="rotate(-90 80 80)"/>
+            <circle cx="80" cy="80" r="54" fill="none" stroke="#38bdf8" stroke-width="20" stroke-dasharray="95 340" stroke-dashoffset="-135" transform="rotate(-90 80 80)"/>
+            <circle cx="80" cy="80" r="54" fill="none" stroke="#f59e0b" stroke-width="20" stroke-dasharray="70 340" stroke-dashoffset="-230" transform="rotate(-90 80 80)"/>
+            <text x="80" y="85" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="800" font-family="monospace">$31.3k</text>
+          </svg>
+        </div>
+        <div style="font-size:13px; color:#6ee7b7; font-family:var(--mono); margin-top:8px;">
+          ✓ 9 duplicates removed &bull; 6 bad rows quarantined
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-strip">
+      <span class="pill pill-em">Zero Data Loss</span>
+      <span class="pill">Audit Log JSON</span>
+      <span class="pill">Quarantined Bad Rows</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: WHAT YOU GET -->
+  <section id="slide-3" class="slide s3">
+    <div class="glow-emerald" style="left:-140px; top:-100px;"></div>
+    <div class="glow-amber" style="right:-120px; bottom:-120px;"></div>
+
+    <h2 class="slide-title" style="position:relative; z-index:2;">WHAT YOU GET WITH EVERY ORDER</h2>
+
+    <div class="cards-3">
+      <div class="feat-card">
+        <span class="feat-num">01</span>
+        <div class="icon-circle">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+          </svg>
+        </div>
+        <h3>Automated Cleaning</h3>
+        <p>Deduplicated, standardized CSV ready for Excel or BI tools.</p>
+      </div>
+
+      <div class="feat-card">
+        <span class="feat-num amb">02</span>
+        <div class="icon-circle amb">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+          </svg>
+        </div>
+        <h3>Documented SQL</h3>
+        <p>Clean, ready-to-run queries for SQLite, MySQL &amp; PostgreSQL.</p>
+      </div>
+
+      <div class="feat-card">
+        <span class="feat-num">03</span>
+        <div class="icon-circle">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+        </div>
+        <h3>Visual HTML Report</h3>
+        <p>Interactive KPIs, inline charts &amp; full audit summary included.</p>
+      </div>
+    </div>
+
+    <div class="tech-pill" style="position:relative; z-index:2;">
+      Python &nbsp;&bull;&nbsp; SQL / SQLite &nbsp;&bull;&nbsp; Excel / CSV &nbsp;&bull;&nbsp; Charts
+    </div>
+  </section>
+</body>
+</html>

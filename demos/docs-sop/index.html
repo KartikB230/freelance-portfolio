@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>API Documentation, Business SOP &amp; QA Testing Showcase — Kartik Basrani</title>
+  <style>
+    :root {
+      --bg: #080c14; --surface: #101726; --surface-2: #151f33; --border: #22304a;
+      --text: #f1f5f9; --muted: #94a3b8; --emerald: #10b981; --emerald-dim: rgba(16,185,129,0.14);
+      --sky: #38bdf8; --sky-dim: rgba(56,189,248,0.14); --amber: #f59e0b; --amber-dim: rgba(245,158,11,0.14);
+      --radius: 14px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 4rem; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; background: rgba(8,12,20,0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 0.85rem 0;
+    }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .back-link { color: var(--emerald); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .back-link:hover { text-decoration: underline; }
+    .pill { font-family: var(--font-mono); font-size: 0.72rem; color: var(--sky); background: var(--sky-dim); border: 1px solid rgba(56,189,248,0.3); padding: 0.25rem 0.7rem; border-radius: 999px; }
+    header.hero { padding: 2.4rem 0 1.5rem; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--sky); margin-bottom: 0.45rem; }
+    h1 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin-bottom: 0.55rem; }
+    .lead { color: var(--muted); max-width: 72ch; }
+    .tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1.5rem 0 1.25rem; }
+    .tab {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 0.6rem 1.05rem; border-radius: 10px; font: inherit; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+    .tab.is-active, .tab:hover { background: var(--emerald); color: #052e16; border-color: var(--emerald); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.4rem; margin-bottom: 1rem; }
+    .endpoint { border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); margin-bottom: 0.9rem; overflow: hidden; }
+    .ep-head { display: flex; align-items: center; gap: 0.75rem; padding: 0.85rem 1rem; cursor: pointer; list-style: none; flex-wrap: wrap; }
+    .ep-head::-webkit-details-marker { display: none; }
+    .method { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 800; padding: 0.2rem 0.55rem; border-radius: 6px; }
+    .get { background: var(--sky-dim); color: var(--sky); }
+    .post { background: var(--emerald-dim); color: var(--emerald); }
+    .ep-path { font-family: var(--font-mono); font-size: 0.9rem; font-weight: 700; color: var(--text); }
+    .ep-summary { color: var(--muted); font-size: 0.86rem; margin-left: auto; }
+    .ep-body { padding: 1rem; border-top: 1px solid var(--border); background: #090e18; }
+    pre {
+      background: #060910; border: 1px solid var(--border); border-radius: 9px; padding: 0.85rem 1rem;
+      font-family: var(--font-mono); font-size: 0.78rem; overflow-x: auto; color: #cbd5e1; line-height: 1.5; margin-top: 0.5rem;
+    }
+    .copy-row { display: flex; justify-content: space-between; align-items: center; margin-top: 0.8rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.48rem 0.85rem; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .btn:hover { border-color: var(--emerald); }
+    .sop-steps { list-style: none; counter-reset: step; display: grid; gap: 0.85rem; margin-top: 0.75rem; }
+    .sop-steps li { counter-increment: step; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1rem 1rem 3.4rem; position: relative; }
+    .sop-steps li::before {
+      content: counter(step); position: absolute; left: 1rem; top: 1rem; width: 28px; height: 28px;
+      border-radius: 50%; background: var(--emerald-dim); color: var(--emerald); font-family: var(--font-mono); font-weight: 800; display: grid; place-items: center; font-size: 0.85rem;
+    }
+    .split-code { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .check-pill { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--font-mono); font-size: 0.76rem; color: var(--emerald); background: var(--emerald-dim); padding: 0.22rem 0.6rem; border-radius: 999px; }
+    @media (max-width: 820px) { .split-code { grid-template-columns: 1fr; } .ep-summary { margin-left: 0; } }
+    @media print { .topbar, .tabs, .no-print { display: none !important; } body { background: #fff; color: #000; } .card, .sop-steps li { background: #fff; border-color: #ccc; color: #000; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="../../index.html" class="back-link">← Back to Kartik Basrani Portfolio</a>
+      <span class="pill">Technical Docs · SOP · QA &amp; Code Conversion</span>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Portfolio Demo 04 · Technical Writing, Testing &amp; Migration</p>
+      <h1>API Documentation, Business SOP &amp; QA Showcase</h1>
+      <p class="lead">
+        Examples of clear, developer-friendly API references, non-technical operating guides (ready to print as PDFs),
+        Python → JavaScript code conversions, and automated test coverage.
+      </p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="Documentation showcase sections">
+      <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="api">1. REST API Reference</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="sop">2. Business SOP (Print-Ready)</button>
+      <button type="button" class="tab" role="tab" aria-selected="false" data-tab="qa">3. Code Conversion &amp; QA Tests</button>
+    </div>
+
+    <!-- Tab 1: API Docs -->
+    <section id="tab-api" class="panel" role="tabpanel">
+      <div class="card">
+        <h2 style="font-size:1.2rem; margin-bottom:0.35rem;">Orders &amp; Automation REST API <span class="check-pill" style="margin-left:0.5rem;">v1.0 · OpenAPI Style</span></h2>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1.1rem;">Base URL: <code>https://api.example-client.com/v1</code> · Authentication: <code>Bearer &lt;API_KEY&gt;</code></p>
+
+        <details class="endpoint" open>
+          <summary class="ep-head">
+            <span class="method get">GET</span>
+            <span class="ep-path">/orders/summary</span>
+            <span class="ep-summary">Fetch revenue, gross profit &amp; data-quality KPIs</span>
+          </summary>
+          <div class="ep-body">
+            <div class="copy-row"><strong style="font-size:0.8rem;">cURL Example</strong><button type="button" class="btn" data-copy='curl -H "Authorization: Bearer YOUR_KEY" "https://api.example-client.com/v1/orders/summary?month=2026-06"'>Copy cURL</button></div>
+            <pre><code>curl -H "Authorization: Bearer YOUR_KEY" \
+  "https://api.example-client.com/v1/orders/summary?month=2026-06"</code></pre>
+            <strong style="display:block; font-size:0.8rem; margin-top:0.85rem;">200 OK — Response Payload</strong>
+            <pre><code>{
+  "month": "2026-06",
+  "clean_orders": 132,
+  "total_revenue": 31325.05,
+  "gross_profit": 17587.05,
+  "gross_margin_pct": 56.1,
+  "quarantined_rows": 6
+}</code></pre>
+          </div>
+        </details>
+
+        <details class="endpoint">
+          <summary class="ep-head">
+            <span class="method post">POST</span>
+            <span class="ep-path">/leads/ingest</span>
+            <span class="ep-summary">Receive bot webhook lead &amp; append to Google Sheet</span>
+          </summary>
+          <div class="ep-body">
+            <div class="copy-row"><strong style="font-size:0.8rem;">Request Body</strong><button type="button" class="btn" data-copy='{"name":"Jordan Lee","email":"jordan@acme.co","service":"Sheets Automation","source":"telegram_bot"}'>Copy JSON</button></div>
+            <pre><code>{
+  "name": "Jordan Lee",
+  "email": "jordan@acme.co",
+  "service": "Sheets Automation",
+  "source": "telegram_bot"
+}</code></pre>
+            <strong style="display:block; font-size:0.8rem; margin-top:0.85rem;">201 Created — Response Payload</strong>
+            <pre><code>{
+  "status": "logged",
+  "lead_id": "LD-2026-041",
+  "sheet_row": 42,
+  "notified": true
+}</code></pre>
+          </div>
+        </details>
+
+        <details class="endpoint">
+          <summary class="ep-head">
+            <span class="method post">POST</span>
+            <span class="ep-path">/invoices/batch-export</span>
+            <span class="ep-summary">Trigger automated PDF generation for pending rows</span>
+          </summary>
+          <div class="ep-body">
+            <strong style="display:block; font-size:0.8rem;">200 OK — Response Payload</strong>
+            <pre><code>{
+  "processed_count": 3,
+  "folder": "Generated Invoices PDF",
+  "errors": []
+}</code></pre>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Tab 2: SOP -->
+    <section id="tab-sop" class="panel" role="tabpanel" hidden>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+          <div>
+            <h2 style="font-size:1.25rem;">SOP-01: Weekly Sales CSV Cleaning &amp; Invoice Run</h2>
+            <p style="color:var(--muted); font-size:0.88rem;">Owner: Operations / Admin Team · Est. Time: 5 minutes · Zero coding required</p>
+          </div>
+          <button type="button" class="btn no-print" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+
+        <ol class="sop-steps">
+          <li><strong>Export Weekly Sales File:</strong> Download your store's weekly orders CSV and save it into the shared folder as <code>data/raw_orders_messy.csv</code>. Do not manually edit dates or currencies.</li>
+          <li><strong>Run the Automated Cleaner:</strong> Double-click <code>run_weekly_report.bat</code> (or run <code>python clean_and_analyze.py</code>). Wait ~2 seconds until the window reports <em>"Data Cleaning &amp; SQL Analytics Complete"</em>.</li>
+          <li><strong>Review Quarantined Rows First:</strong> Open <code>output/quarantined_rows.csv</code>. Check any flagged rows (negative quantities, missing dates, or corrupt prices) and fix them at the source if needed.</li>
+          <li><strong>Open the Visual Report:</strong> Double-click <code>output/report.html</code> to inspect monthly revenue, category margin, and top repeat customers before sharing with stakeholders.</li>
+          <li><strong>Trigger Client Invoices:</strong> Open the Google Sheet tracker, select <strong>Automation Tools → Batch Send Pending Invoices</strong>, and confirm every row updates to <em>"Sent"</em>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Tab 3: Code Conversion & QA -->
+    <section id="tab-qa" class="panel" role="tabpanel" hidden>
+      <div class="card">
+        <h2 style="font-size:1.2rem; margin-bottom:0.35rem;">Side-by-Side Code Conversion: Python → Node.js</h2>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:1rem;">Clean idiomatic translation preserving exact rounding, null handling, and edge-case behavior.</p>
+        <div class="split-code">
+          <div>
+            <span class="pill" style="margin-bottom:0.4rem; display:inline-block;">Python 3 (Original)</span>
+            <pre><code>import re
+
+def parse_money(raw: str) -> float | None:
+    s = (raw or "").strip()
+    if not s:
+        return None
+    neg = s.startswith("-") or "-$" in s
+    digits = re.sub(r"[^0-9.]", "", s)
+    if not digits or digits.count(".") > 1:
+        return None
+    val = float(digits)
+    return round(-val if neg else val, 2)</code></pre>
+          </div>
+          <div>
+            <span class="pill" style="margin-bottom:0.4rem; display:inline-block; color:var(--emerald); background:var(--emerald-dim); border-color:rgba(16,185,129,0.3);">Node.js / JavaScript (Converted)</span>
+            <pre><code>export function parseMoney(raw) {
+  const s = String(raw ?? '').trim();
+  if (!s) return null;
+  const neg = s.startsWith('-') || s.includes('-$');
+  const digits = s.replace(/[^0-9.]/g, '');
+  if (!digits || (digits.match(/\./g) || []).length > 1) {
+    return null;
+  }
+  const val = Number.parseFloat(digits);
+  if (Number.isNaN(val)) return null;
+  return Number((neg ? -val : val).toFixed(2));
+}</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="font-size:1.2rem; margin-bottom:0.35rem;">Automated Test Coverage Included in This Portfolio</h2>
+        <p style="color:var(--muted); font-size:0.9rem; margin-bottom:0.9rem;">Every freelance project ships with automated checks to catch regressions before handoff.</p>
+        <ul style="list-style:none; display:grid; gap:0.55rem; font-size:0.9rem;">
+          <li><span class="check-pill">PASS</span> <strong>Playwright E2E Spec:</strong> Navigation, pricing mode toggle, booking modal validation, confirmation state, FAQ accordion, and mobile viewport.</li>
+          <li><span class="check-pill">PASS</span> <strong>Node Verification Suite:</strong> Zero broken internal links/assets across all 5 HTML pages, valid landmarks, SVG chart verification, and privacy scan.</li>
+        </ul>
+        <div style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-top:1rem;">
+          <a class="btn" href="../landing-page/tests/landing-page.spec.js" target="_blank" rel="noreferrer">View Playwright Spec</a>
+          <a class="btn" href="../landing-page/tests/verify_site.mjs" target="_blank" rel="noreferrer">View Node Test Suite</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => {
+        const id = t.getAttribute('data-tab');
+        tabs.forEach((btn) => {
+          const active = btn === t;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((p) => { p.hidden = p.id !== 'tab-' + id; });
+      });
+    });
+
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const orig = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(btn.getAttribute('data-copy'));
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        } catch {
+          btn.textContent = 'Select manually';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

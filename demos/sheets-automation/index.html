@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Google Sheets Invoice &amp; Expense Automation Demo — Kartik Basrani</title>
+  <style>
+    :root {
+      --bg: #080c14; --surface: #101726; --surface-2: #151f33; --border: #22304a;
+      --text: #f1f5f9; --muted: #94a3b8; --emerald: #10b981; --emerald-dim: rgba(16,185,129,0.14);
+      --amber: #f59e0b; --amber-dim: rgba(245,158,11,0.14); --sky: #38bdf8; --radius: 14px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 4rem; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; background: rgba(8,12,20,0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 0.85rem 0;
+    }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .back-link { color: var(--emerald); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .back-link:hover { text-decoration: underline; }
+    .pill { font-family: var(--font-mono); font-size: 0.72rem; color: var(--emerald); background: var(--emerald-dim); border: 1px solid rgba(16,185,129,0.3); padding: 0.25rem 0.7rem; border-radius: 999px; }
+    header.hero { padding: 2.4rem 0 1.5rem; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--emerald); margin-bottom: 0.45rem; }
+    h1 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin-bottom: 0.55rem; }
+    .lead { color: var(--muted); max-width: 70ch; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.9rem; margin: 1.5rem 0; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
+    .kpi span { display: block; font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi strong { font-size: 1.6rem; font-family: var(--font-mono); color: var(--text); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.35rem; margin-top: 1.25rem; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.58rem 1rem; border-radius: 10px;
+      font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); text-decoration: none;
+    }
+    .btn:hover { border-color: var(--emerald); }
+    .btn-primary { background: var(--emerald); color: #052e16; border-color: var(--emerald); }
+    .btn-amber { background: var(--amber); color: #451a03; border-color: var(--amber); }
+    .add-form { display: grid; grid-template-columns: 1.2fr 1.6fr 0.6fr 0.8fr auto; gap: 0.6rem; margin-bottom: 1rem; }
+    .add-form input {
+      font: inherit; font-size: 0.85rem; padding: 0.55rem 0.75rem; border-radius: 9px;
+      border: 1px solid var(--border); background: #060910; color: var(--text);
+    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left; }
+    th {
+      background: #0d1f18; color: #a7f3d0; font-family: var(--font-mono); font-size: 0.72rem;
+      text-transform: uppercase; padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    td { padding: 0.65rem 0.8rem; border-bottom: 1px solid rgba(34,48,74,0.65); }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: var(--font-mono); font-size: 0.8rem; }
+    .status { display: inline-block; padding: 0.16rem 0.55rem; border-radius: 999px; font-size: 0.73rem; font-weight: 700; }
+    .status-pending { background: var(--amber-dim); color: var(--amber); }
+    .status-ready { background: var(--emerald-dim); color: var(--emerald); }
+    .code-box {
+      background: #060910; border: 1px solid var(--border); border-radius: 10px; padding: 1rem;
+      overflow-x: auto; font-family: var(--font-mono); font-size: 0.78rem; color: #cbd5e1; max-height: 360px; line-height: 1.5;
+    }
+    dialog {
+      margin: auto; border: 1px solid var(--border); border-radius: 16px; padding: 0; width: min(560px, 92vw);
+      background: #ffffff; color: #0f172a; box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    }
+    dialog::backdrop { background: rgba(2,6,23,0.72); backdrop-filter: blur(4px); }
+    .inv-paper { padding: 1.8rem; }
+    .inv-head { display: flex; justify-content: space-between; align-items: start; border-bottom: 2px solid #0f172a; padding-bottom: 0.85rem; margin-bottom: 1rem; }
+    .inv-table th { background: #f1f5f9; color: #0f172a; }
+    .inv-table td { border-bottom: 1px solid #e2e8f0; color: #0f172a; }
+    .inv-totals { margin-top: 1rem; text-align: right; font-size: 0.92rem; }
+    .inv-totals strong { font-size: 1.2rem; color: #047857; }
+    .toast {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--emerald); color: #052e16;
+      padding: 0.65rem 1rem; border-radius: 10px; font-weight: 700; font-size: 0.86rem;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+    }
+    @media (max-width: 820px) { .add-form { grid-template-columns: 1fr 1fr; } }
+    @media print { .topbar, .no-print { display: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="../../index.html" class="back-link">← Back to Kartik Basrani Portfolio</a>
+      <span class="pill">Google Sheets + Apps Script Automation Simulator</span>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Portfolio Demo 03 · Spreadsheet &amp; Workflow Automation</p>
+      <h1>Automated Invoice &amp; Expense Tracker</h1>
+      <p class="lead">
+        Interactive browser simulation of a custom Google Sheets / Excel automation tool. Add a client line item below,
+        run the auto-calculator to apply tax formulas and generate a print-ready PDF invoice preview, or copy the real
+        <code>invoice_automation.gs</code> Apps Script below.
+      </p>
+    </header>
+
+    <section class="kpi-grid" aria-label="Invoice summary KPIs">
+      <div class="kpi"><span>Total Line Items</span><strong id="kpi-count">0</strong></div>
+      <div class="kpi"><span>Subtotal (Pre-Tax)</span><strong id="kpi-sub">$0.00</strong></div>
+      <div class="kpi"><span>Tax (18% GST/VAT)</span><strong id="kpi-tax">$0.00</strong></div>
+      <div class="kpi"><span>Grand Total</span><strong id="kpi-total" style="color:var(--emerald)">$0.00</strong></div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div>
+          <h2 style="font-size:1.15rem;">Live Sheet Simulation (<code>Invoices</code> Tab)</h2>
+          <p style="font-size:0.86rem; color:var(--muted);">Try adding a row and clicking <strong>Run Auto-Calculate &amp; Generate Preview</strong>.</p>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="run-calc">⚡ Run Auto-Calculate &amp; Invoice Preview</button>
+          <a class="btn" href="invoice_automation.gs" download>Download .gs Script</a>
+        </div>
+      </div>
+
+      <form id="add-row-form" class="add-form no-print">
+        <input id="in-client" type="text" placeholder="Client name" required>
+        <input id="in-desc" type="text" placeholder="Service description" required>
+        <input id="in-qty" type="number" min="1" step="1" value="1" placeholder="Qty" required>
+        <input id="in-rate" type="number" min="1" step="0.01" placeholder="Rate ($)" required>
+        <button type="submit" class="btn btn-amber">+ Add Row</button>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Invoice ID</th><th>Client</th><th>Service Description</th>
+              <th>Qty</th><th>Rate</th><th>Subtotal</th><th>Tax (18%)</th><th>Total</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="sheet-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div>
+          <h2 style="font-size:1.15rem;">Production Google Apps Script (<code>invoice_automation.gs</code>)</h2>
+          <p style="font-size:0.86rem; color:var(--muted);">Adds a custom menu to Google Sheets, calculates rows, exports PDFs to Google Drive, and writes an audit log.</p>
+        </div>
+        <button type="button" class="btn" id="copy-gs">Copy Script</button>
+      </div>
+      <pre class="code-box"><code id="gs-code"></code></pre>
+    </section>
+  </main>
+
+  <dialog id="invoice-dialog" aria-labelledby="inv-dialog-title">
+    <div class="inv-paper">
+      <div class="inv-head">
+        <div>
+          <h2 id="inv-dialog-title" style="font-size:1.4rem;">Automated Invoice Preview</h2>
+          <p style="font-size:0.82rem; color:#475569;">Prepared by Kartik Basrani · Demo Template</p>
+        </div>
+        <span style="font-family:monospace; font-size:0.82rem; background:#d1fae5; color:#065f46; padding:0.2rem 0.6rem; border-radius:999px; font-weight:700;">READY TO EXPORT</span>
+      </div>
+      <div class="table-wrap" style="border-color:#e2e8f0;">
+        <table class="inv-table">
+          <thead><tr><th>ID</th><th>Client</th><th>Description</th><th>Qty × Rate</th><th>Total</th></tr></thead>
+          <tbody id="inv-preview-body"></tbody>
+        </table>
+      </div>
+      <div class="inv-totals" id="inv-totals"></div>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1.25rem;" class="no-print">
+        <button type="button" class="btn" style="background:#e2e8f0; color:#0f172a; border-color:#cbd5e1;" id="close-inv">Close</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script>
+    const TAX_RATE = 0.18;
+    const rows = [
+      { id: 'INV-2026-01', client: 'Northstar Dental', desc: 'Responsive landing page & booking modal', qty: 1, rate: 140, status: 'Pending' },
+      { id: 'INV-2026-02', client: 'BrightGrid Retail', desc: 'Weekly CSV cleaner + SQL sales queries', qty: 1, rate: 95, status: 'Pending' },
+      { id: 'INV-2026-03', client: 'VerdeOps Studio', desc: 'Google Sheets tracker + Apps Script PDF export', qty: 2, rate: 45, status: 'Pending' },
+    ];
+
+    const gsSnippet = `function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('Automation Tools')
+    .addItem('Recalculate Totals', 'recalculateAllRows')
+    .addItem('Generate Selected PDF Invoice', 'generateSelectedInvoicePdf')
+    .addItem('Batch Send Pending Invoices', 'batchProcessPending')
+    .addToUi();
+}
+
+function recalculateAllRows() {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Invoices');
+  const range = sheet.getRange(2, 1, sheet.getLastRow() - 1, 11);
+  const values = range.getValues();
+  const TAX_RATE = 0.18;
+
+  values.forEach((row) => {
+    const qty = Number(row[4]) || 0;
+    const rate = Number(row[5]) || 0;
+    if (qty > 0 && rate > 0) {
+      const subtotal = Math.round(qty * rate * 100) / 100;
+      const tax = Math.round(subtotal * TAX_RATE * 100) / 100;
+      row[6] = subtotal;
+      row[7] = tax;
+      row[8] = Math.round((subtotal + tax) * 100) / 100;
+      if (!row[9]) row[9] = 'Pending';
+      row[10] = new Date();
+    }
+  });
+  range.setValues(values);
+}
+// Download full script via the "Download .gs Script" button above for Drive PDF export & audit logging.`;
+
+    document.getElementById('gs-code').textContent = gsSnippet;
+
+    const money = (n) => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function renderTable() {
+      const tbody = document.getElementById('sheet-body');
+      tbody.innerHTML = '';
+      let sumSub = 0, sumTax = 0, sumTotal = 0;
+
+      rows.forEach((r) => {
+        const sub = r.qty * r.rate;
+        const tax = sub * TAX_RATE;
+        const total = sub + tax;
+        sumSub += sub; sumTax += tax; sumTotal += total;
+
+        const tr = document.createElement('tr');
+        const statusClass = r.status === 'PDF Ready' ? 'status-ready' : 'status-pending';
+        tr.innerHTML = `
+          <td class="mono">${r.id}</td>
+          <td>${escapeHtml(r.client)}</td>
+          <td>${escapeHtml(r.desc)}</td>
+          <td class="mono">${r.qty}</td>
+          <td class="mono">${money(r.rate)}</td>
+          <td class="mono">${money(sub)}</td>
+          <td class="mono">${money(tax)}</td>
+          <td class="mono" style="color:var(--emerald); font-weight:700">${money(total)}</td>
+          <td><span class="status ${statusClass}">${r.status}</span></td>`;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('kpi-count').textContent = rows.length;
+      document.getElementById('kpi-sub').textContent = money(sumSub);
+      document.getElementById('kpi-tax').textContent = money(sumTax);
+      document.getElementById('kpi-total').textContent = money(sumTotal);
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.hidden = false;
+      setTimeout(() => { el.hidden = true; }, 2800);
+    }
+
+    document.getElementById('add-row-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const client = document.getElementById('in-client').value.trim();
+      const desc = document.getElementById('in-desc').value.trim();
+      const qty = Math.max(1, Number(document.getElementById('in-qty').value));
+      const rate = Math.max(1, Number(document.getElementById('in-rate').value));
+      rows.push({
+        id: `INV-2026-0${rows.length + 1}`,
+        client, desc, qty, rate, status: 'Pending'
+      });
+      e.target.reset();
+      document.getElementById('in-qty').value = 1;
+      renderTable();
+      showToast('Added new line item and recalculated formulas!');
+    });
+
+    const dialog = document.getElementById('invoice-dialog');
+    document.getElementById('run-calc').addEventListener('click', () => {
+      let sub = 0;
+      const preview = document.getElementById('inv-preview-body');
+      preview.innerHTML = '';
+      rows.forEach((r) => {
+        r.status = 'PDF Ready';
+        const lineSub = r.qty * r.rate;
+        sub += lineSub;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td class="mono">${r.id}</td><td>${escapeHtml(r.client)}</td><td>${escapeHtml(r.desc)}</td><td class="mono">${r.qty} × ${money(r.rate)}</td><td class="mono">${money(lineSub * (1 + TAX_RATE))}</td>`;
+        preview.appendChild(tr);
+      });
+      const tax = sub * TAX_RATE;
+      document.getElementById('inv-totals').innerHTML = `
+        <div>Subtotal: ${money(sub)}</div>
+        <div>Tax (18%): ${money(tax)}</div>
+        <div>Grand Total: <strong>${money(sub + tax)}</strong></div>`;
+      renderTable();
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+    });
+
+    document.getElementById('close-inv').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      const r = dialog.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+    });
+
+    document.getElementById('copy-gs').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(gsSnippet);
+        showToast('Apps Script copied to clipboard!');
+      } catch {
+        showToast('Press Ctrl+C to copy the highlighted script.');
+      }
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>

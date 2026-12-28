@@ -1,0 +1,133 @@
+order_id,order_date,order_month,customer_name,customer_email,region,channel,product,category,quantity,unit_price,unit_cost,revenue,gross_profit,status
+ORD-1110,2026-01-02,2026-01,Maya Nair,maya.nair@kinetix.in,Asia-Pacific,Marketplace,Aluminum Laptop Stand,Workspace,3,54.0,19.0,162.0,105.0,Completed
+ORD-1060,2026-01-03,2026-01,Ava Patel,ava.patel@northstar.io,North America,Email Campaign,Webcam 1440p Autofocus,Electronics,2,112.0,48.0,224.0,128.0,Completed
+ORD-1036,2026-01-04,2026-01,Hannah Kim,hannah.k@seoulstack.kr,Asia-Pacific,Email Campaign,Smart Standing Desk Mat,Ergonomics,3,64.0,24.0,192.0,120.0,Completed
+ORD-1063,2026-01-07,2026-01,Ava Patel,ava.patel@northstar.io,North America,Marketplace,Workflow Automation Pro,Software,4,156.45,21.0,625.8,541.8,Completed
+ORD-1072,2026-01-07,2026-01,Liam Chen,liam.chen@brightgrid.co,Asia-Pacific,Direct Web,Aluminum Laptop Stand,Workspace,2,48.6,19.0,97.2,59.2,Completed
+ORD-1104,2026-01-07,2026-01,Hannah Kim,hannah.k@seoulstack.kr,North America,Direct Web,Aluminum Laptop Stand,Workspace,2,54.0,19.0,108.0,70.0,Completed
+ORD-1094,2026-01-12,2026-01,Daniel Ross,missing@unknown.local,Asia-Pacific,Email Campaign,Wireless Vertical Mouse,Accessories,1,44.1,18.0,44.1,26.1,Shipped
+ORD-1057,2026-01-13,2026-01,Lucas Meyer,lucas.meyer@alpenflow.de,North America,Email Campaign,Noise-Canceling Headset,Electronics,1,161.1,88.0,161.1,73.1,Shipped
+ORD-1122,2026-01-21,2026-01,Ava Patel,ava.patel@northstar.io,Europe,Email Campaign,"4K USB-C Monitor 27""",Electronics,2,349.0,210.0,698.0,278.0,Completed
+ORD-1051,2026-01-23,2026-01,Ava Patel,ava.patel@northstar.io,Europe,Marketplace,Ergonomic Mesh Chair,Ergonomics,2,260.1,152.0,520.2,216.2,Completed
+ORD-1027,2026-01-24,2026-01,Chloe Martin,chloe.m@riviera-ops.fr,Europe,Email Campaign,LED Monitor Light Bar,Workspace,4,59.0,22.0,236.0,148.0,Completed
+ORD-1080,2026-01-24,2026-01,Elena Conti,elena.c@studiolumen.it,Europe,Partner Referral,Noise-Canceling Headset,Electronics,4,179.0,88.0,716.0,364.0,Completed
+ORD-1031,2026-01-26,2026-01,Ava Patel,ava.patel@northstar.io,Europe,Marketplace,Cloud Backup Suite (1Y),Software,1,103.95,14.0,103.95,89.95,Completed
+ORD-1089,2026-01-27,2026-01,Oliver Grant,oliver.g@peakstudio.co.uk,North America,Partner Referral,Webcam 1440p Autofocus,Electronics,2,117.6,48.0,235.2,139.2,Completed
+ORD-1101,2026-01-28,2026-01,Noah Williams,noah.w@cobaltlabs.io,Europe,Partner Referral,Noise-Canceling Headset,Electronics,4,179.0,88.0,716.0,364.0,Completed
+ORD-1035,2026-01-31,2026-01,Lucas Meyer,lucas.meyer@alpenflow.de,Europe,Direct Web,Smart Standing Desk Mat,Ergonomics,1,60.8,24.0,60.8,36.8,Shipped
+ORD-1109,2026-02-04,2026-02,Oliver Grant,oliver.g@peakstudio.co.uk,Unspecified,Marketplace,Wireless Vertical Mouse,Accessories,1,49.0,18.0,49.0,31.0,Shipped
+ORD-1007,2026-02-05,2026-02,Ethan Brooks,ethan.b@harborline.com,Europe,Email Campaign,Aluminum Laptop Stand,Workspace,1,54.0,19.0,54.0,35.0,Completed
+ORD-1002,2026-02-07,2026-02,Oliver Grant,oliver.g@peakstudio.co.uk,North America,Marketplace,Webcam 1440p Autofocus,Electronics,1,112.0,48.0,112.0,64.0,Shipped
+ORD-1050,2026-02-09,2026-02,Ethan Brooks,ethan.b@harborline.com,North America,Marketplace,Smart Standing Desk Mat,Ergonomics,1,64.0,24.0,64.0,40.0,Completed
+ORD-1055,2026-02-09,2026-02,Elena Conti,elena.c@studiolumen.it,North America,Email Campaign,Smart Standing Desk Mat,Ergonomics,1,67.2,24.0,67.2,43.2,Completed
+ORD-1098,2026-02-16,2026-02,Lucas Meyer,lucas.meyer@alpenflow.de,North America,Email Campaign,Noise-Canceling Headset,Electronics,3,179.0,88.0,537.0,273.0,Completed
+ORD-1100,2026-02-18,2026-02,Ava Patel,ava.patel@northstar.io,Asia-Pacific,Marketplace,Pro Mechanical Keyboard,Workspace,5,129.0,62.0,645.0,335.0,Shipped
+ORD-1131,2026-02-20,2026-02,Maya Nair,maya.nair@kinetix.in,Middle East,Partner Referral,Pro Mechanical Keyboard,Workspace,2,129.0,62.0,258.0,134.0,Completed
+ORD-1058,2026-02-22,2026-02,Sofia Morales,sofia.m@verdeops.com,Asia-Pacific,Partner Referral,Wireless Vertical Mouse,Accessories,3,44.1,18.0,132.3,78.3,Completed
+ORD-1119,2026-02-22,2026-02,Liam Chen,liam.chen@brightgrid.co,Europe,Direct Web,Workflow Automation Pro,Software,2,149.0,21.0,298.0,256.0,Shipped
+ORD-1028,2026-02-25,2026-02,Liam Chen,liam.chen@brightgrid.co,North America,Email Campaign,LED Monitor Light Bar,Workspace,2,61.95,22.0,123.9,79.9,Shipped
+ORD-1092,2026-02-25,2026-02,Arjun Mehta,arjun.mehta@finpulse.in,North America,Direct Web,Aluminum Laptop Stand,Workspace,2,56.7,19.0,113.4,75.4,Completed
+ORD-1038,2026-02-26,2026-02,Priya Sharma,priya.s@orbitdata.in,North America,Direct Web,Noise-Canceling Headset,Electronics,3,179.0,88.0,537.0,273.0,Shipped
+ORD-1032,2026-03-03,2026-03,Arjun Mehta,missing@unknown.local,Europe,Partner Referral,Wireless Vertical Mouse,Accessories,1,49.0,18.0,49.0,31.0,Completed
+ORD-1040,2026-03-05,2026-03,Lucas Meyer,lucas.meyer@alpenflow.de,Middle East,Email Campaign,Noise-Canceling Headset,Electronics,1,161.1,88.0,161.1,73.1,Completed
+ORD-1079,2026-03-06,2026-03,Chloe Martin,chloe.m@riviera-ops.fr,Asia-Pacific,Marketplace,Smart Standing Desk Mat,Ergonomics,3,57.6,24.0,172.8,100.8,Shipped
+ORD-1067,2026-03-07,2026-03,Elena Conti,elena.c@studiolumen.it,Middle East,Marketplace,"4K USB-C Monitor 27""",Electronics,1,349.0,210.0,349.0,139.0,Completed
+ORD-1014,2026-03-08,2026-03,Liam Chen,liam.chen@brightgrid.co,North America,Partner Referral,LED Monitor Light Bar,Workspace,2,61.95,22.0,123.9,79.9,Completed
+ORD-1001,2026-03-11,2026-03,Elena Conti,elena.c@studiolumen.it,North America,Email Campaign,Smart Standing Desk Mat,Ergonomics,3,67.2,24.0,201.6,129.6,Shipped
+ORD-1015,2026-03-13,2026-03,Priya Sharma,priya.s@orbitdata.in,North America,Marketplace,Smart Standing Desk Mat,Ergonomics,4,64.0,24.0,256.0,160.0,Completed
+ORD-1037,2026-03-18,2026-03,Ethan Brooks,ethan.b@harborline.com,Asia-Pacific,Partner Referral,Smart Standing Desk Mat,Ergonomics,1,64.0,24.0,64.0,40.0,Completed
+ORD-1004,2026-03-19,2026-03,Elena Conti,elena.c@studiolumen.it,North America,Marketplace,Smart Standing Desk Mat,Ergonomics,4,57.6,24.0,230.4,134.4,Shipped
+ORD-1033,2026-03-21,2026-03,Zara Ahmed,zara.a@meridiantech.ae,Europe,Partner Referral,Cloud Backup Suite (1Y),Software,2,89.1,14.0,178.2,150.2,Completed
+ORD-1115,2026-03-23,2026-03,Chloe Martin,chloe.m@riviera-ops.fr,North America,Email Campaign,Wireless Vertical Mouse,Accessories,2,46.55,18.0,93.1,57.1,Shipped
+ORD-1130,2026-03-23,2026-03,Liam Chen,liam.chen@brightgrid.co,Middle East,Partner Referral,"4K USB-C Monitor 27""",Electronics,3,331.55,210.0,994.65,364.65,Completed
+ORD-1025,2026-03-24,2026-03,Ethan Brooks,ethan.b@harborline.com,Asia-Pacific,Partner Referral,Webcam 1440p Autofocus,Electronics,1,117.6,48.0,117.6,69.6,Completed
+ORD-1005,2026-03-25,2026-03,Liam Chen,liam.chen@brightgrid.co,Middle East,Partner Referral,Aluminum Laptop Stand,Workspace,3,54.0,19.0,162.0,105.0,Completed
+ORD-1132,2026-03-25,2026-03,Noah Williams,noah.w@cobaltlabs.io,Europe,Direct Web,"4K USB-C Monitor 27""",Electronics,1,366.45,210.0,366.45,156.45,Completed
+ORD-1008,2026-03-26,2026-03,Hannah Kim,hannah.k@seoulstack.kr,North America,Partner Referral,Webcam 1440p Autofocus,Electronics,4,112.0,48.0,448.0,256.0,Completed
+ORD-1113,2026-03-26,2026-03,Zara Ahmed,zara.a@meridiantech.ae,Europe,Email Campaign,Workflow Automation Pro,Software,1,134.1,21.0,134.1,113.1,Shipped
+ORD-1053,2026-03-28,2026-03,Priya Sharma,priya.s@orbitdata.in,Middle East,Marketplace,Aluminum Laptop Stand,Workspace,2,54.0,19.0,108.0,70.0,Shipped
+ORD-1039,2026-03-29,2026-03,Maya Nair,maya.nair@kinetix.in,Europe,Partner Referral,Wireless Vertical Mouse,Accessories,4,46.55,18.0,186.2,114.2,Completed
+ORD-1029,2026-04-01,2026-04,Chloe Martin,chloe.m@riviera-ops.fr,Asia-Pacific,Marketplace,LED Monitor Light Bar,Workspace,1,53.1,22.0,53.1,31.1,Completed
+ORD-1073,2026-04-02,2026-04,Elena Conti,elena.c@studiolumen.it,North America,Marketplace,LED Monitor Light Bar,Workspace,2,53.1,22.0,106.2,62.2,Completed
+ORD-1097,2026-04-06,2026-04,Arjun Mehta,arjun.mehta@finpulse.in,North America,Partner Referral,Noise-Canceling Headset,Electronics,1,187.95,88.0,187.95,99.95,Completed
+ORD-1128,2026-04-06,2026-04,Arjun Mehta,arjun.mehta@finpulse.in,Asia-Pacific,Email Campaign,Workflow Automation Pro,Software,1,134.1,21.0,134.1,113.1,Completed
+ORD-1082,2026-04-07,2026-04,Maya Nair,maya.nair@kinetix.in,North America,Marketplace,LED Monitor Light Bar,Workspace,1,59.0,22.0,59.0,37.0,Shipped
+ORD-1114,2026-04-10,2026-04,Sofia Morales,sofia.m@verdeops.com,Europe,Marketplace,Webcam 1440p Autofocus,Electronics,1,112.0,48.0,112.0,64.0,Completed
+ORD-1013,2026-04-11,2026-04,Elena Conti,elena.c@studiolumen.it,Europe,Marketplace,Noise-Canceling Headset,Electronics,1,187.95,88.0,187.95,99.95,Completed
+ORD-1024,2026-04-11,2026-04,Ethan Brooks,ethan.b@harborline.com,Europe,Email Campaign,"4K USB-C Monitor 27""",Electronics,1,314.1,210.0,314.1,104.1,Completed
+ORD-1120,2026-04-11,2026-04,Hannah Kim,hannah.k@seoulstack.kr,North America,Marketplace,Noise-Canceling Headset,Electronics,1,170.05,88.0,170.05,82.05,Completed
+ORD-1108,2026-04-12,2026-04,Zara Ahmed,zara.a@meridiantech.ae,Europe,Marketplace,Cloud Backup Suite (1Y),Software,1,99.0,14.0,99.0,85.0,Completed
+ORD-1030,2026-04-13,2026-04,Maya Nair,maya.nair@kinetix.in,Asia-Pacific,Partner Referral,Pro Mechanical Keyboard,Workspace,4,122.55,62.0,490.2,242.2,Completed
+ORD-1020,2026-04-14,2026-04,Zara Ahmed,zara.a@meridiantech.ae,Asia-Pacific,Direct Web,Cloud Backup Suite (1Y),Software,2,94.05,14.0,188.1,160.1,Completed
+ORD-1052,2026-04-18,2026-04,Chloe Martin,chloe.m@riviera-ops.fr,Europe,Direct Web,Smart Standing Desk Mat,Ergonomics,1,64.0,24.0,64.0,40.0,Completed
+ORD-1075,2026-04-18,2026-04,Maya Nair,maya.nair@kinetix.in,Middle East,Partner Referral,Wireless Vertical Mouse,Accessories,1,51.45,18.0,51.45,33.45,Completed
+ORD-1061,2026-04-21,2026-04,Ethan Brooks,ethan.b@harborline.com,Middle East,Email Campaign,Webcam 1440p Autofocus,Electronics,1,100.8,48.0,100.8,52.8,Completed
+ORD-1023,2026-04-22,2026-04,Lucas Meyer,lucas.meyer@alpenflow.de,Europe,Email Campaign,Wireless Vertical Mouse,Accessories,4,44.1,18.0,176.4,104.4,Completed
+ORD-1049,2026-04-22,2026-04,Noah Williams,noah.w@cobaltlabs.io,Europe,Direct Web,LED Monitor Light Bar,Workspace,1,59.0,22.0,59.0,37.0,Completed
+ORD-1059,2026-04-22,2026-04,Ethan Brooks,ethan.b@harborline.com,Asia-Pacific,Marketplace,10-in-1 Thunderbolt Hub,Accessories,1,93.45,38.0,93.45,55.45,Completed
+ORD-1065,2026-04-25,2026-04,Noah Williams,noah.w@cobaltlabs.io,Europe,Partner Referral,Workflow Automation Pro,Software,2,134.1,21.0,268.2,226.2,Completed
+ORD-1124,2026-04-25,2026-04,Noah Williams,noah.w@cobaltlabs.io,Middle East,Partner Referral,10-in-1 Thunderbolt Hub,Accessories,1,80.1,38.0,80.1,42.1,Completed
+ORD-1019,2026-04-27,2026-04,Hannah Kim,hannah.k@seoulstack.kr,Middle East,Marketplace,Wireless Vertical Mouse,Accessories,1,46.55,18.0,46.55,28.55,Completed
+ORD-1010,2026-04-28,2026-04,Noah Williams,noah.w@cobaltlabs.io,Asia-Pacific,Direct Web,Aluminum Laptop Stand,Workspace,4,54.0,19.0,216.0,140.0,Shipped
+ORD-1047,2026-05-02,2026-05,Hannah Kim,hannah.k@seoulstack.kr,North America,Partner Referral,"4K USB-C Monitor 27""",Electronics,3,349.0,210.0,1047.0,417.0,Shipped
+ORD-1071,2026-05-02,2026-05,Oliver Grant,oliver.g@peakstudio.co.uk,North America,Direct Web,"4K USB-C Monitor 27""",Electronics,2,349.0,210.0,698.0,278.0,Completed
+ORD-1099,2026-05-02,2026-05,Chloe Martin,chloe.m@riviera-ops.fr,Europe,Direct Web,LED Monitor Light Bar,Workspace,2,59.0,22.0,118.0,74.0,Shipped
+ORD-1042,2026-05-06,2026-05,Ava Patel,ava.patel@northstar.io,North America,Email Campaign,Webcam 1440p Autofocus,Electronics,1,100.8,48.0,100.8,52.8,Completed
+ORD-1018,2026-05-09,2026-05,Chloe Martin,chloe.m@riviera-ops.fr,Asia-Pacific,Marketplace,Cloud Backup Suite (1Y),Software,3,89.1,14.0,267.3,225.3,Shipped
+ORD-1087,2026-05-09,2026-05,Noah Williams,noah.w@cobaltlabs.io,North America,Direct Web,Workflow Automation Pro,Software,4,149.0,21.0,596.0,512.0,Completed
+ORD-1112,2026-05-10,2026-05,Arjun Mehta,arjun.mehta@finpulse.in,North America,Direct Web,Aluminum Laptop Stand,Workspace,1,54.0,19.0,54.0,35.0,Shipped
+ORD-1127,2026-05-10,2026-05,Ava Patel,ava.patel@northstar.io,North America,Email Campaign,Wireless Vertical Mouse,Accessories,2,46.55,18.0,93.1,57.1,Completed
+ORD-1091,2026-05-11,2026-05,Daniel Ross,daniel.r@bluecreek.us,Asia-Pacific,Email Campaign,Workflow Automation Pro,Software,1,156.45,21.0,156.45,135.45,Completed
+ORD-1096,2026-05-12,2026-05,Chloe Martin,chloe.m@riviera-ops.fr,Europe,Partner Referral,Workflow Automation Pro,Software,3,149.0,21.0,447.0,384.0,Completed
+ORD-1117,2026-05-12,2026-05,Sofia Morales,sofia.m@verdeops.com,Middle East,Partner Referral,10-in-1 Thunderbolt Hub,Accessories,1,93.45,38.0,93.45,55.45,Shipped
+ORD-1086,2026-05-13,2026-05,Daniel Ross,daniel.r@bluecreek.us,Europe,Direct Web,Webcam 1440p Autofocus,Electronics,1,112.0,48.0,112.0,64.0,Shipped
+ORD-1068,2026-05-16,2026-05,Zara Ahmed,zara.a@meridiantech.ae,Europe,Direct Web,Ergonomic Mesh Chair,Ergonomics,1,289.0,152.0,289.0,137.0,Completed
+ORD-1083,2026-05-16,2026-05,Elena Conti,elena.c@studiolumen.it,Asia-Pacific,Marketplace,LED Monitor Light Bar,Workspace,1,59.0,22.0,59.0,37.0,Completed
+ORD-1106,2026-05-16,2026-05,Noah Williams,noah.w@cobaltlabs.io,Middle East,Email Campaign,10-in-1 Thunderbolt Hub,Accessories,5,80.1,38.0,400.5,210.5,Completed
+ORD-1084,2026-05-17,2026-05,Liam Chen,liam.chen@brightgrid.co,Unspecified,Direct Web,Pro Mechanical Keyboard,Workspace,2,135.45,62.0,270.9,146.9,Completed
+ORD-1095,2026-05-18,2026-05,Ethan Brooks,ethan.b@harborline.com,Europe,Marketplace,Cloud Backup Suite (1Y),Software,1,99.0,14.0,99.0,85.0,Shipped
+ORD-1081,2026-05-19,2026-05,Noah Williams,noah.w@cobaltlabs.io,Asia-Pacific,Direct Web,10-in-1 Thunderbolt Hub,Accessories,2,89.0,38.0,178.0,102.0,Completed
+ORD-1062,2026-05-20,2026-05,Oliver Grant,oliver.g@peakstudio.co.uk,North America,Direct Web,Aluminum Laptop Stand,Workspace,1,56.7,19.0,56.7,37.7,Completed
+ORD-1012,2026-05-21,2026-05,Sofia Morales,sofia.m@verdeops.com,Asia-Pacific,Partner Referral,Noise-Canceling Headset,Electronics,4,179.0,88.0,716.0,364.0,Completed
+ORD-1111,2026-05-21,2026-05,Maya Nair,maya.nair@kinetix.in,North America,Direct Web,"4K USB-C Monitor 27""",Electronics,3,349.0,210.0,1047.0,417.0,Completed
+ORD-1009,2026-05-23,2026-05,Elena Conti,elena.c@studiolumen.it,Middle East,Marketplace,LED Monitor Light Bar,Workspace,1,59.0,22.0,59.0,37.0,Completed
+ORD-1103,2026-05-23,2026-05,Hannah Kim,hannah.k@seoulstack.kr,North America,Marketplace,LED Monitor Light Bar,Workspace,2,53.1,22.0,106.2,62.2,Completed
+ORD-1125,2026-05-23,2026-05,Daniel Ross,daniel.r@bluecreek.us,Europe,Partner Referral,10-in-1 Thunderbolt Hub,Accessories,3,84.55,38.0,253.65,139.65,Completed
+ORD-1021,2026-05-24,2026-05,Elena Conti,elena.c@studiolumen.it,Unspecified,Partner Referral,Webcam 1440p Autofocus,Electronics,2,106.4,48.0,212.8,116.8,Completed
+ORD-1093,2026-05-25,2026-05,Daniel Ross,daniel.r@bluecreek.us,Asia-Pacific,Direct Web,Aluminum Laptop Stand,Workspace,5,48.6,19.0,243.0,148.0,Completed
+ORD-1102,2026-05-25,2026-05,Oliver Grant,oliver.g@peakstudio.co.uk,North America,Partner Referral,Smart Standing Desk Mat,Ergonomics,4,67.2,24.0,268.8,172.8,Completed
+ORD-1118,2026-05-27,2026-05,Ava Patel,ava.patel@northstar.io,North America,Email Campaign,Cloud Backup Suite (1Y),Software,3,99.0,14.0,297.0,255.0,Completed
+ORD-1041,2026-05-31,2026-05,Sofia Morales,sofia.m@verdeops.com,North America,Marketplace,"4K USB-C Monitor 27""",Electronics,1,314.1,210.0,314.1,104.1,Completed
+ORD-1006,2026-06-01,2026-06,Maya Nair,maya.nair@kinetix.in,Middle East,Partner Referral,Pro Mechanical Keyboard,Workspace,5,129.0,62.0,645.0,335.0,Completed
+ORD-1022,2026-06-04,2026-06,Chloe Martin,chloe.m@riviera-ops.fr,North America,Direct Web,Cloud Backup Suite (1Y),Software,4,99.0,14.0,396.0,340.0,Shipped
+ORD-1045,2026-06-05,2026-06,Maya Nair,maya.nair@kinetix.in,Asia-Pacific,Partner Referral,Wireless Vertical Mouse,Accessories,2,51.45,18.0,102.9,66.9,Completed
+ORD-1105,2026-06-05,2026-06,Daniel Ross,daniel.r@bluecreek.us,Europe,Direct Web,LED Monitor Light Bar,Workspace,2,59.0,22.0,118.0,74.0,Completed
+ORD-1034,2026-06-06,2026-06,Sofia Morales,sofia.m@verdeops.com,Asia-Pacific,Marketplace,LED Monitor Light Bar,Workspace,1,59.0,22.0,59.0,37.0,Shipped
+ORD-1121,2026-06-06,2026-06,Liam Chen,liam.chen@brightgrid.co,North America,Partner Referral,LED Monitor Light Bar,Workspace,1,53.1,22.0,53.1,31.1,Completed
+ORD-1064,2026-06-07,2026-06,Ava Patel,ava.patel@northstar.io,North America,Marketplace,Noise-Canceling Headset,Electronics,3,187.95,88.0,563.85,299.85,Completed
+ORD-1129,2026-06-07,2026-06,Elena Conti,elena.c@studiolumen.it,Europe,Email Campaign,Cloud Backup Suite (1Y),Software,1,94.05,14.0,94.05,80.05,Completed
+ORD-1017,2026-06-08,2026-06,Ethan Brooks,missing@unknown.local,Middle East,Email Campaign,"4K USB-C Monitor 27""",Electronics,3,314.1,210.0,942.3,312.3,Completed
+ORD-1044,2026-06-09,2026-06,Hannah Kim,hannah.k@seoulstack.kr,Middle East,Direct Web,Smart Standing Desk Mat,Ergonomics,5,64.0,24.0,320.0,200.0,Completed
+ORD-1085,2026-06-09,2026-06,Ethan Brooks,ethan.b@harborline.com,Middle East,Email Campaign,10-in-1 Thunderbolt Hub,Accessories,1,89.0,38.0,89.0,51.0,Completed
+ORD-1088,2026-06-09,2026-06,Elena Conti,elena.c@studiolumen.it,Europe,Direct Web,Ergonomic Mesh Chair,Ergonomics,2,289.0,152.0,578.0,274.0,Shipped
+ORD-1070,2026-06-10,2026-06,Arjun Mehta,arjun.mehta@finpulse.in,Asia-Pacific,Partner Referral,Pro Mechanical Keyboard,Workspace,3,122.55,62.0,367.65,181.65,Completed
+ORD-1016,2026-06-11,2026-06,Zara Ahmed,zara.a@meridiantech.ae,North America,Email Campaign,Cloud Backup Suite (1Y),Software,1,99.0,14.0,99.0,85.0,Completed
+ORD-1076,2026-06-13,2026-06,Elena Conti,elena.c@studiolumen.it,North America,Email Campaign,Webcam 1440p Autofocus,Electronics,1,112.0,48.0,112.0,64.0,Completed
+ORD-1123,2026-06-14,2026-06,Priya Sharma,priya.s@orbitdata.in,Europe,Email Campaign,LED Monitor Light Bar,Workspace,2,59.0,22.0,118.0,74.0,Completed
+ORD-1126,2026-06-16,2026-06,Sofia Morales,sofia.m@verdeops.com,Middle East,Direct Web,Pro Mechanical Keyboard,Workspace,1,135.45,62.0,135.45,73.45,Completed
+ORD-1056,2026-06-17,2026-06,Liam Chen,liam.chen@brightgrid.co,North America,Marketplace,LED Monitor Light Bar,Workspace,1,59.0,22.0,59.0,37.0,Shipped
+ORD-1069,2026-06-20,2026-06,Maya Nair,maya.nair@kinetix.in,Europe,Direct Web,Webcam 1440p Autofocus,Electronics,3,106.4,48.0,319.2,175.2,Completed
+ORD-1046,2026-06-21,2026-06,Oliver Grant,oliver.g@peakstudio.co.uk,North America,Partner Referral,Wireless Vertical Mouse,Accessories,1,49.0,18.0,49.0,31.0,Completed
+ORD-1078,2026-06-21,2026-06,Liam Chen,liam.chen@brightgrid.co,Middle East,Marketplace,LED Monitor Light Bar,Workspace,5,53.1,22.0,265.5,155.5,Completed
+ORD-1090,2026-06-21,2026-06,Daniel Ross,daniel.r@bluecreek.us,Unspecified,Partner Referral,Noise-Canceling Headset,Electronics,2,187.95,88.0,375.9,199.9,Completed
+ORD-1003,2026-06-22,2026-06,Priya Sharma,priya.s@orbitdata.in,Europe,Marketplace,Smart Standing Desk Mat,Ergonomics,1,64.0,24.0,64.0,40.0,Completed
+ORD-1054,2026-06-22,2026-06,Ava Patel,ava.patel@northstar.io,Europe,Email Campaign,Aluminum Laptop Stand,Workspace,3,54.0,19.0,162.0,105.0,Completed
+ORD-1026,2026-06-23,2026-06,Arjun Mehta,arjun.mehta@finpulse.in,Unspecified,Direct Web,Cloud Backup Suite (1Y),Software,1,99.0,14.0,99.0,85.0,Completed
+ORD-1107,2026-06-23,2026-06,Ethan Brooks,ethan.b@harborline.com,Middle East,Email Campaign,Wireless Vertical Mouse,Accessories,3,49.0,18.0,147.0,93.0,Completed
+ORD-1011,2026-06-24,2026-06,Lucas Meyer,lucas.meyer@alpenflow.de,Middle East,Marketplace,Aluminum Laptop Stand,Workspace,1,54.0,19.0,54.0,35.0,Shipped
+ORD-1066,2026-06-24,2026-06,Hannah Kim,hannah.k@seoulstack.kr,Asia-Pacific,Partner Referral,Wireless Vertical Mouse,Accessories,2,49.0,18.0,98.0,62.0,Completed
+ORD-1077,2026-06-24,2026-06,Priya Sharma,priya.s@orbitdata.in,Europe,Email Campaign,Wireless Vertical Mouse,Accessories,1,46.55,18.0,46.55,28.55,Completed
+ORD-1048,2026-06-25,2026-06,Elena Conti,elena.c@studiolumen.it,Europe,Direct Web,LED Monitor Light Bar,Workspace,2,61.95,22.0,123.9,79.9,Shipped
+ORD-1116,2026-06-25,2026-06,Priya Sharma,priya.s@orbitdata.in,Middle East,Partner Referral,Smart Standing Desk Mat,Ergonomics,1,60.8,24.0,60.8,36.8,Shipped
+ORD-1043,2026-06-27,2026-06,Maya Nair,maya.nair@kinetix.in,Europe,Email Campaign,LED Monitor Light Bar,Workspace,3,59.0,22.0,177.0,111.0,Shipped
+ORD-1074,2026-06-27,2026-06,Ava Patel,ava.patel@northstar.io,North America,Partner Referral,Pro Mechanical Keyboard,Workspace,2,116.1,62.0,232.2,108.2,Completed

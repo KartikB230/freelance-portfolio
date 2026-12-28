@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-20 12:12:43",
+  "source_file": "data/raw_orders_messy.csv",
+  "raw_rows": 147,
+  "cleaned_rows": 132,
+  "duplicates_removed": 9,
+  "dates_standardized": 73,
+  "currencies_normalized": 121,
+  "casing_whitespace_fixed": 111,
+  "missing_fields_imputed": 8,
+  "quarantined_rows": 6,
+  "total_fixes_applied": 328,
+  "total_units_sold": 277,
+  "total_revenue": 31325.05,
+  "gross_profit": 17587.05,
+  "gross_margin_pct": 56.1,
+  "avg_order_value": 237.31,
+  "data_quality_score_before": 40.1,
+  "data_quality_score_after": 100.0
+}

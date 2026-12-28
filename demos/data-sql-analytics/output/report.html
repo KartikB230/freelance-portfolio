@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>E-Commerce Data Cleaner, SQL &amp; Charts Report — Kartik Basrani</title>
+  <style>
+    :root {
+      --bg: #080c14;
+      --surface: #101726;
+      --surface-2: #151f33;
+      --border: #22304a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-dim: rgba(16, 185, 129, 0.14);
+      --sky: #38bdf8;
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --rose: #fb7185;
+      --rose-dim: rgba(251, 113, 133, 0.14);
+      --radius: 14px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 4rem;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8, 12, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 0;
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .back-link {
+      color: var(--emerald); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .pill {
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--amber);
+      background: var(--amber-dim); border: 1px solid rgba(245,158,11,0.3);
+      padding: 0.28rem 0.7rem; border-radius: 999px;
+    }
+    header.hero { padding: 2.5rem 0 1.75rem; }
+    .eyebrow {
+      font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--emerald); margin-bottom: 0.5rem;
+    }
+    h1 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 800; line-height: 1.15; margin-bottom: 0.65rem; }
+    .lead { color: var(--muted); max-width: 72ch; font-size: 1rem; }
+    .dl-bar { display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 1.25rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 0.95rem;
+      border-radius: 10px; font-size: 0.84rem; font-weight: 600; text-decoration: none;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .btn:hover { border-color: var(--emerald); transform: translateY(-1px); }
+    .btn-primary { background: var(--emerald); color: #052e16; border-color: var(--emerald); }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 1rem; margin: 1.5rem 0 2rem;
+    }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.15rem 1.25rem;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi-value { font-size: 1.7rem; font-weight: 800; margin: 0.2rem 0; color: var(--text); }
+    .kpi-sub { font-size: 0.78rem; color: var(--emerald); font-family: var(--font-mono); }
+    .section { margin-top: 2.25rem; }
+    .section h2 { font-size: 1.35rem; margin-bottom: 0.35rem; }
+    .section-sub { color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.35rem;
+    }
+    .charts-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 1rem; }
+    .chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+    .chart-head h3 { font-size: 1.02rem; }
+    .chart-legend-inline { display: flex; gap: 0.85rem; font-size: 0.76rem; color: var(--muted); }
+    .dot-key { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+    .chart-svg { width: 100%; height: auto; display: block; }
+    .grid-line { stroke: rgba(148,163,184,0.14); stroke-dasharray: 3 4; }
+    .axis-label { fill: #94a3b8; font-size: 11px; font-family: var(--font-mono); }
+    .axis-label-strong { fill: #e2e8f0; font-size: 12px; font-weight: 600; }
+    .bar-rev { fill: var(--emerald); transition: opacity 0.15s; cursor: pointer; }
+    .bar-rev:hover { opacity: 0.8; }
+    .bar-profit { fill: var(--sky); cursor: pointer; }
+    .bar-profit:hover { opacity: 0.8; }
+    .bar-val { fill: #cbd5e1; font-size: 10.5px; font-family: var(--font-mono); }
+    .line-profit { stroke: var(--amber); stroke-width: 2.5; }
+    .dot-profit { fill: var(--amber); stroke: var(--surface); stroke-width: 2; cursor: pointer; }
+    .donut-layout { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; justify-content: center; }
+    .donut-svg { width: 210px; height: 210px; flex-shrink: 0; }
+    .donut-seg { cursor: pointer; transition: opacity 0.15s; }
+    .donut-seg:hover { opacity: 0.82; }
+    .donut-center-num { fill: var(--text); font-size: 20px; font-weight: 800; }
+    .donut-center-sub { fill: var(--muted); font-size: 10.5px; }
+    .legend-list { list-style: none; display: grid; gap: 0.55rem; min-width: 190px; }
+    .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.84rem; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .legend-name { color: var(--text); flex: 1; }
+    .legend-val { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+    .legend-val em { font-style: normal; color: var(--emerald); }
+    .audit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.75rem; margin-bottom: 1.1rem; }
+    .audit-stat { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 0.85rem; }
+    .audit-stat strong { display: block; font-size: 1.35rem; color: var(--amber); font-family: var(--font-mono); }
+    .audit-stat span { font-size: 0.78rem; color: var(--muted); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; text-align: left; }
+    .data-table th {
+      background: var(--surface-2); color: var(--muted); font-family: var(--font-mono);
+      font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    .data-table td { padding: 0.65rem 0.85rem; border-bottom: 1px solid rgba(34,48,74,0.65); vertical-align: middle; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .mono { font-family: var(--font-mono); font-size: 0.8rem; }
+    .dirty { background: var(--rose-dim); color: var(--rose); padding: 0.1rem 0.35rem; border-radius: 4px; font-family: var(--font-mono); font-size: 0.76rem; }
+    .clean { background: var(--emerald-dim); color: var(--emerald); padding: 0.1rem 0.35rem; border-radius: 4px; font-family: var(--font-mono); font-size: 0.76rem; }
+    .badge-warn { background: var(--amber-dim); color: var(--amber); padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .sql-tabs { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .sql-tab {
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+      padding: 0.48rem 0.85rem; border-radius: 9px; cursor: pointer; font-size: 0.82rem; font-weight: 600;
+      transition: all 0.15s;
+    }
+    .sql-tab.is-active, .sql-tab:hover { color: #052e16; background: var(--emerald); border-color: var(--emerald); }
+    .sql-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.75rem; }
+    .sql-code {
+      background: #060910; border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.95rem 1rem; overflow-x: auto; font-family: var(--font-mono);
+      font-size: 0.78rem; color: #cbd5e1; margin-bottom: 1rem; line-height: 1.5;
+    }
+    .tooltip {
+      position: fixed; pointer-events: none; z-index: 50; max-width: 300px;
+      background: #020617; color: var(--text); border: 1px solid var(--emerald);
+      border-radius: 8px; padding: 0.45rem 0.7rem; font-size: 0.78rem; font-family: var(--font-mono);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45); opacity: 0; transition: opacity 0.12s;
+    }
+    .tooltip.visible { opacity: 1; }
+    footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.84rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+    @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="../../../index.html" class="back-link">← Back to Kartik Basrani Portfolio</a>
+      <span class="pill">Live Pipeline Output · Python 3 + SQLite + Inline SVG</span>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Portfolio Demo 02 · Data Cleaning, SQL &amp; Analytics</p>
+      <h1>E-Commerce Order Pipeline &amp; SQL Insights Report</h1>
+      <p class="lead">
+        Generated directly by <code>clean_and_analyze.py</code> from a raw messy CSV (147 rows).
+        Duplicates are removed, dates and currencies are normalized, corrupt rows are quarantined with audit reasons,
+        and 5 SQLite queries power every chart and table below.
+      </p>
+      <div class="dl-bar">
+        <a class="btn btn-primary" href="orders_cleaned.csv" download>Download Cleaned CSV</a>
+        <a class="btn" href="quarantined_rows.csv" download>View Quarantined Rows (6)</a>
+        <a class="btn" href="cleaning_audit.json" target="_blank" rel="noreferrer">Inspect Audit JSON</a>
+        <a class="btn" href="../sql/analytics_queries.sql" target="_blank" rel="noreferrer">View SQL Queries</a>
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Key business metrics">
+      <div class="kpi">
+        <div class="kpi-label">Total Clean Revenue</div>
+        <div class="kpi-value">$31,325.05</div>
+        <div class="kpi-sub">277 units sold</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Gross Profit</div>
+        <div class="kpi-value">$17,587.05</div>
+        <div class="kpi-sub">56.1% overall margin</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Verified Clean Orders</div>
+        <div class="kpi-value">132</div>
+        <div class="kpi-sub">from 147 raw input rows</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Avg Order Value (AOV)</div>
+        <div class="kpi-value">$237.31</div>
+        <div class="kpi-sub">6-month window (Jan–Jun 2026)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Data Quality Fixes</div>
+        <div class="kpi-value">328</div>
+        <div class="kpi-sub">100% SQL-ready output</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Visual Analytics Dashboard</h2>
+      <p class="section-sub">Hover over any bar, line point, or donut slice to inspect exact values queried from <code>ecommerce.db</code>.</p>
+      <div class="charts-grid">
+        <div class="card">
+          <div class="chart-head">
+            <h3>Monthly Revenue &amp; Gross Profit Trend</h3>
+            <div class="chart-legend-inline">
+              <span><i class="dot-key" style="background:var(--emerald)"></i>Revenue</span>
+              <span><i class="dot-key" style="background:var(--amber)"></i>Gross Profit</span>
+            </div>
+          </div>
+          <svg viewBox="0 0 640 290" class="chart-svg" role="img" aria-label="Monthly revenue and gross profit chart">
+<line x1="58" y1="246.0" x2="618" y2="246.0" class="grid-line" />
+<text x="50" y="250.0" text-anchor="end" class="axis-label">$0k</text>
+<line x1="58" y1="191.5" x2="618" y2="191.5" class="grid-line" />
+<text x="50" y="195.5" text-anchor="end" class="axis-label">$2k</text>
+<line x1="58" y1="137.0" x2="618" y2="137.0" class="grid-line" />
+<text x="50" y="141.0" text-anchor="end" class="axis-label">$5k</text>
+<line x1="58" y1="82.5" x2="618" y2="82.5" class="grid-line" />
+<text x="50" y="86.5" text-anchor="end" class="axis-label">$8k</text>
+<line x1="58" y1="28.0" x2="618" y2="28.0" class="grid-line" />
+<text x="50" y="32.0" text-anchor="end" class="axis-label">$10k</text>
+<rect x="81.7" y="139.2" width="46.0" height="106.8" rx="6" class="bar-rev" data-tooltip="Jan &#x27;26 · Revenue: $4,900.35 · Profit: $2,759.35 · 16 orders (AOV $306.27)" />
+<text x="104.7" y="133.2" text-anchor="middle" class="bar-val">$4.9k</text>
+<text x="104.7" y="274" text-anchor="middle" class="axis-label">Jan '26</text>
+<rect x="175.0" y="180.8" width="46.0" height="65.2" rx="6" class="bar-rev" data-tooltip="Feb &#x27;26 · Revenue: $2,990.80 · Profit: $1,717.80 · 13 orders (AOV $230.06)" />
+<text x="198.0" y="174.8" text-anchor="middle" class="bar-val">$3.0k</text>
+<text x="198.0" y="274" text-anchor="middle" class="axis-label">Feb '26</text>
+<rect x="268.3" y="150.2" width="46.0" height="95.8" rx="6" class="bar-rev" data-tooltip="Mar &#x27;26 · Revenue: $4,396.10 · Profit: $2,344.10 · 19 orders (AOV $231.37)" />
+<text x="291.3" y="144.2" text-anchor="middle" class="bar-val">$4.4k</text>
+<text x="291.3" y="274" text-anchor="middle" class="axis-label">Mar '26</text>
+<rect x="361.7" y="175.0" width="46.0" height="71.0" rx="6" class="bar-rev" data-tooltip="Apr &#x27;26 · Revenue: $3,257.70 · Profit: $1,940.70 · 22 orders (AOV $148.08)" />
+<text x="384.7" y="169.0" text-anchor="middle" class="bar-val">$3.3k</text>
+<text x="384.7" y="274" text-anchor="middle" class="axis-label">Apr '26</text>
+<rect x="455.0" y="57.3" width="46.0" height="188.7" rx="6" class="bar-rev" data-tooltip="May &#x27;26 · Revenue: $8,653.75 · Profit: $4,862.75 · 29 orders (AOV $298.41)" />
+<text x="478.0" y="51.3" text-anchor="middle" class="bar-val">$8.7k</text>
+<text x="478.0" y="274" text-anchor="middle" class="axis-label">May '26</text>
+<rect x="548.3" y="90.6" width="46.0" height="155.4" rx="6" class="bar-rev" data-tooltip="Jun &#x27;26 · Revenue: $7,126.35 · Profit: $3,962.35 · 33 orders (AOV $215.95)" />
+<text x="571.3" y="84.6" text-anchor="middle" class="bar-val">$7.1k</text>
+<text x="571.3" y="274" text-anchor="middle" class="axis-label">Jun '26</text>
+<polyline points="104.7,185.8 198.0,208.6 291.3,194.9 384.7,203.7 478.0,140.0 571.3,159.6" fill="none" class="line-profit" />
+<circle cx="104.7" cy="185.8" r="5" class="dot-profit" data-tooltip="Jan &#x27;26 Gross Profit: $2,759.35 (56.3% margin)" />
+<circle cx="198.0" cy="208.6" r="5" class="dot-profit" data-tooltip="Feb &#x27;26 Gross Profit: $1,717.80 (57.4% margin)" />
+<circle cx="291.3" cy="194.9" r="5" class="dot-profit" data-tooltip="Mar &#x27;26 Gross Profit: $2,344.10 (53.3% margin)" />
+<circle cx="384.7" cy="203.7" r="5" class="dot-profit" data-tooltip="Apr &#x27;26 Gross Profit: $1,940.70 (59.6% margin)" />
+<circle cx="478.0" cy="140.0" r="5" class="dot-profit" data-tooltip="May &#x27;26 Gross Profit: $4,862.75 (56.2% margin)" />
+<circle cx="571.3" cy="159.6" r="5" class="dot-profit" data-tooltip="Jun &#x27;26 Gross Profit: $3,962.35 (55.6% margin)" />
+</svg>
+        </div>
+        <div class="card">
+          <div class="chart-head">
+            <h3>Regional Revenue Share</h3>
+          </div>
+          <div class="donut-layout">
+            <svg viewBox="0 0 240 240" class="donut-svg" role="img" aria-label="Regional revenue share donut chart">
+<circle cx="120.0" cy="120.0" r="84" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="28" />
+<circle cx="120.0" cy="120.0" r="84" fill="none" stroke="#10b981" stroke-width="28" stroke-dasharray="185.80 527.79" stroke-dashoffset="-0.00" transform="rotate(-90 120.0 120.0)" class="donut-seg" data-tooltip="North America: $11,027.65 (35.2%) · 42 orders" />
+<circle cx="120.0" cy="120.0" r="84" fill="none" stroke="#38bdf8" stroke-width="28" stroke-dasharray="146.87 527.79" stroke-dashoffset="-185.80" transform="rotate(-90 120.0 120.0)" class="donut-seg" data-tooltip="Europe: $8,716.90 (27.8%) · 38 orders" />
+<circle cx="120.0" cy="120.0" r="84" fill="none" stroke="#f59e0b" stroke-width="28" stroke-dasharray="93.07 527.79" stroke-dashoffset="-332.67" transform="rotate(-90 120.0 120.0)" class="donut-seg" data-tooltip="Middle East: $5,523.65 (17.6%) · 22 orders" />
+<circle cx="120.0" cy="120.0" r="84" fill="none" stroke="#a78bfa" stroke-width="28" stroke-dasharray="85.07 527.79" stroke-dashoffset="-425.74" transform="rotate(-90 120.0 120.0)" class="donut-seg" data-tooltip="Asia-Pacific: $5,049.25 (16.1%) · 25 orders" />
+<circle cx="120.0" cy="120.0" r="84" fill="none" stroke="#64748b" stroke-width="28" stroke-dasharray="16.98 527.79" stroke-dashoffset="-510.81" transform="rotate(-90 120.0 120.0)" class="donut-seg" data-tooltip="Unspecified: $1,007.60 (3.2%) · 5 orders" />
+<text x="120.0" y="116.0" text-anchor="middle" class="donut-center-num">$31.3k</text>
+<text x="120.0" y="136.0" text-anchor="middle" class="donut-center-sub">Total Revenue</text>
+</svg>
+            <ul class="legend-list"><li class="legend-item"><span class="legend-dot" style="background:#10b981"></span><span class="legend-name">North America</span><span class="legend-val">$11,028 <em>(35.2%)</em></span></li>
+<li class="legend-item"><span class="legend-dot" style="background:#38bdf8"></span><span class="legend-name">Europe</span><span class="legend-val">$8,717 <em>(27.8%)</em></span></li>
+<li class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span><span class="legend-name">Middle East</span><span class="legend-val">$5,524 <em>(17.6%)</em></span></li>
+<li class="legend-item"><span class="legend-dot" style="background:#a78bfa"></span><span class="legend-name">Asia-Pacific</span><span class="legend-val">$5,049 <em>(16.1%)</em></span></li>
+<li class="legend-item"><span class="legend-dot" style="background:#64748b"></span><span class="legend-name">Unspecified</span><span class="legend-val">$1,008 <em>(3.2%)</em></span></li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:1rem;">
+        <div class="chart-head">
+          <h3>Category Revenue vs. Gross Profit &amp; Margin %</h3>
+          <div class="chart-legend-inline">
+            <span><i class="dot-key" style="background:var(--emerald)"></i>Total Revenue</span>
+            <span><i class="dot-key" style="background:var(--sky)"></i>Gross Profit</span>
+          </div>
+        </div>
+        <svg viewBox="0 0 640 280" class="chart-svg" role="img" aria-label="Revenue and gross profit by category">
+<text x="100" y="37" text-anchor="end" class="axis-label-strong">Electronics</text>
+<rect x="112" y="22" width="464.0" height="15" rx="4" class="bar-rev" data-tooltip="Electronics: Revenue $14,006.90 · 34 orders · 68 units" />
+<text x="584.0" y="33" class="bar-val">$14,007</text>
+<rect x="112" y="41" width="211.4" height="11" rx="4" class="bar-profit" data-tooltip="Electronics: Gross Profit $6,382.90 · 45.6% margin" />
+<text x="331.4" y="50" class="axis-label">45.6% margin</text>
+<text x="100" y="85" text-anchor="end" class="axis-label-strong">Workspace</text>
+<rect x="112" y="70" width="222.3" height="15" rx="4" class="bar-rev" data-tooltip="Workspace: Revenue $6,711.50 · 40 orders · 90 units" />
+<text x="342.3" y="81" class="bar-val">$6,712</text>
+<rect x="112" y="89" width="127.9" height="11" rx="4" class="bar-profit" data-tooltip="Workspace: Gross Profit $3,861.50 · 57.5% margin" />
+<text x="247.9" y="98" class="axis-label">57.5% margin</text>
+<text x="100" y="133" text-anchor="end" class="axis-label-strong">Software</text>
+<rect x="112" y="118" width="151.7" height="15" rx="4" class="bar-rev" data-tooltip="Software: Revenue $4,580.25 · 19 orders · 38 units" />
+<text x="271.7" y="129" class="bar-val">$4,580</text>
+<rect x="112" y="137" width="129.9" height="11" rx="4" class="bar-profit" data-tooltip="Software: Gross Profit $3,922.25 · 85.6% margin" />
+<text x="249.9" y="146" class="axis-label">85.6% margin</text>
+<text x="100" y="181" text-anchor="end" class="axis-label-strong">Ergonomics</text>
+<rect x="112" y="166" width="115.1" height="15" rx="4" class="bar-rev" data-tooltip="Ergonomics: Revenue $3,473.60 · 17 orders · 38 units" />
+<text x="235.1" y="177" class="bar-val">$3,474</text>
+<rect x="112" y="185" width="63.7" height="11" rx="4" class="bar-profit" data-tooltip="Ergonomics: Gross Profit $1,921.60 · 55.3% margin" />
+<text x="183.7" y="194" class="axis-label">55.3% margin</text>
+<text x="100" y="229" text-anchor="end" class="axis-label-strong">Accessories</text>
+<rect x="112" y="214" width="84.6" height="15" rx="4" class="bar-rev" data-tooltip="Accessories: Revenue $2,552.80 · 22 orders · 43 units" />
+<text x="204.6" y="225" class="bar-val">$2,553</text>
+<rect x="112" y="233" width="49.7" height="11" rx="4" class="bar-profit" data-tooltip="Accessories: Gross Profit $1,498.80 · 58.7% margin" />
+<text x="169.7" y="242" class="axis-label">58.7% margin</text>
+</svg>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Before vs. After Data Cleaning Audit</h2>
+      <p class="section-sub">Zero silent data loss — every transformation is counted and every invalid row is isolated for review.</p>
+      <div class="card">
+        <div class="audit-grid">
+          <div class="audit-stat"><strong>9</strong><span>Duplicates removed</span></div>
+          <div class="audit-stat"><strong>73</strong><span>Dates normalized to ISO</span></div>
+          <div class="audit-stat"><strong>121</strong><span>Currency strings parsed</span></div>
+          <div class="audit-stat"><strong>111</strong><span>Casing &amp; spaces fixed</span></div>
+          <div class="audit-stat"><strong>8</strong><span>Missing fields handled</span></div>
+          <div class="audit-stat"><strong>6</strong><span>Corrupt rows quarantined</span></div>
+        </div>
+
+        <h3 style="font-size:0.98rem; margin: 1rem 0 0.6rem;">Sample Dirty → Clean Transformations</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Order ID</th><th>Date Standardization</th><th>Customer Name</th><th>Region</th><th>Unit Price</th></tr>
+            </thead>
+            <tbody><tr><td class='mono'>ORD-1093</td><td><span class='dirty'>May 25, 2026</span> → <span class='clean'>2026-05-25</span></td><td><span class='dirty'>Daniel Ross</span> → <span class='clean'>Daniel Ross</span></td><td><span class='dirty'>ASIA-PACIFIC</span> → <span class='clean'>Asia-Pacific</span></td><td><span class='dirty'>€48.60</span> → <span class='clean'>$48.60</span></td></tr><tr><td class='mono'>ORD-1112</td><td><span class='dirty'>10/05/2026</span> → <span class='clean'>2026-05-10</span></td><td><span class='dirty'>Arjun Mehta</span> → <span class='clean'>Arjun Mehta</span></td><td><span class='dirty'> North America </span> → <span class='clean'>North America</span></td><td><span class='dirty'>  54.00  </span> → <span class='clean'>$54.00</span></td></tr><tr><td class='mono'>ORD-1007</td><td><span class='dirty'>Feb 05, 2026</span> → <span class='clean'>2026-02-05</span></td><td><span class='dirty'>ETHAN BROOKS</span> → <span class='clean'>Ethan Brooks</span></td><td><span class='dirty'>EUROPE</span> → <span class='clean'>Europe</span></td><td><span class='dirty'>  54.00  </span> → <span class='clean'>$54.00</span></td></tr><tr><td class='mono'>ORD-1076</td><td><span class='dirty'>06-13-2026</span> → <span class='clean'>2026-06-13</span></td><td><span class='dirty'>Elena Conti</span> → <span class='clean'>Elena Conti</span></td><td><span class='dirty'> North America </span> → <span class='clean'>North America</span></td><td><span class='dirty'>€112.00</span> → <span class='clean'>$112.00</span></td></tr><tr><td class='mono'>ORD-1094</td><td><span class='dirty'>Jan 12, 2026</span> → <span class='clean'>2026-01-12</span></td><td><span class='dirty'>Daniel Ross</span> → <span class='clean'>Daniel Ross</span></td><td><span class='dirty'>  asia-pacific  </span> → <span class='clean'>Asia-Pacific</span></td><td><span class='dirty'>USD 44.10</span> → <span class='clean'>$44.10</span></td></tr><tr><td class='mono'>ORD-1099</td><td><span class='dirty'>05-02-2026</span> → <span class='clean'>2026-05-02</span></td><td><span class='dirty'> Chloe Martin </span> → <span class='clean'>Chloe Martin</span></td><td><span class='dirty'>Europe</span> → <span class='clean'>Europe</span></td><td><span class='dirty'>USD 59.00</span> → <span class='clean'>$59.00</span></td></tr></tbody>
+          </table>
+        </div>
+
+        <h3 style="font-size:0.98rem; margin: 1.35rem 0 0.6rem;">Quarantined Invalid Rows (Isolated to <code>quarantined_rows.csv</code>)</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Order ID</th><th>Raw Date</th><th>Raw Qty</th><th>Raw Price</th><th>Quarantine Reason</th></tr>
+            </thead>
+            <tbody><tr><td class='mono'>ORD-9905</td><td>2026-05-22</td><td>1</td><td>-$289.00</td><td><span class='badge-warn'>Invalid unit_price: &#x27;-$289.00&#x27;</span></td></tr><tr><td class='mono'>ORD-9903</td><td>2026-04-09</td><td>2</td><td>TBD</td><td><span class='badge-warn'>Invalid unit_price: &#x27;TBD&#x27;</span></td></tr><tr><td class='mono'>ORD-9906</td><td>2026-06-11</td><td>abc</td><td>$89.00</td><td><span class='badge-warn'>Non-numeric quantity: &#x27;abc&#x27;</span></td></tr><tr><td class='mono'>ORD-9902</td><td>not-a-date</td><td>1</td><td>$129.00</td><td><span class='badge-warn'>Unparseable date: &#x27;not-a-date&#x27;</span></td></tr><tr><td class='mono'>ORD-9904</td><td>2026-03-18</td><td>0</td><td>$49.00</td><td><span class='badge-warn'>Invalid quantity (0 &lt;= 0)</span></td></tr><tr><td class='mono'>ORD-9901</td><td>2026-02-14</td><td>-2</td><td>$349.00</td><td><span class='badge-warn'>Invalid quantity (-2 &lt;= 0)</span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Interactive SQL Query Explorer</h2>
+      <p class="section-sub">All 5 analytical SQL queries executed live against <code>output/ecommerce.db</code>.</p>
+      <div class="card">
+        <div class="sql-tabs" role="tablist" aria-label="SQL Analytics Queries">
+          <button type="button" class="sql-tab is-active" role="tab" aria-selected="true" aria-controls="panel-monthly_revenue" data-tab="monthly_revenue">1. Monthly Revenue, Orders &amp; AOV Trend</button><button type="button" class="sql-tab" role="tab" aria-selected="false" aria-controls="panel-category_margin" data-tab="category_margin">2. Revenue &amp; Gross Margin by Category</button><button type="button" class="sql-tab" role="tab" aria-selected="false" aria-controls="panel-top_products" data-tab="top_products">3. Top 8 Products by Revenue</button><button type="button" class="sql-tab" role="tab" aria-selected="false" aria-controls="panel-regional_share" data-tab="regional_share">4. Regional Sales Breakdown &amp; Share</button><button type="button" class="sql-tab" role="tab" aria-selected="false" aria-controls="panel-repeat_customers" data-tab="repeat_customers">5. Top Repeat Customers (Lifetime Value)</button>
+        </div>
+        <div id="panel-monthly_revenue" class="sql-panel" role="tabpanel"><p class="sql-desc">Aggregates monthly revenue, gross profit, unique order count, and average order value.</p><pre class="sql-code"><code>SELECT
+    order_month,
+    COUNT(*) AS orders,
+    SUM(quantity) AS units_sold,
+    ROUND(SUM(revenue), 2) AS total_revenue,
+    ROUND(SUM(gross_profit), 2) AS gross_profit,
+    ROUND(AVG(revenue), 2) AS avg_order_value
+FROM orders
+GROUP BY order_month
+ORDER BY order_month ASC;</code></pre><div class="table-wrap"><table class="data-table"><thead><tr><th>Order Month</th><th>Orders</th><th>Units Sold</th><th>Total Revenue</th><th>Gross Profit</th><th>Avg Order Value</th></tr></thead><tbody><tr><td>2026-01</td><td>16</td><td>38</td><td>$4,900.35</td><td>$2,759.35</td><td>$306.27</td></tr><tr><td>2026-02</td><td>13</td><td>27</td><td>$2,990.80</td><td>$1,717.80</td><td>$230.06</td></tr><tr><td>2026-03</td><td>19</td><td>43</td><td>$4,396.10</td><td>$2,344.10</td><td>$231.37</td></tr><tr><td>2026-04</td><td>22</td><td>34</td><td>$3,257.70</td><td>$1,940.70</td><td>$148.08</td></tr><tr><td>2026-05</td><td>29</td><td>65</td><td>$8,653.75</td><td>$4,862.75</td><td>$298.41</td></tr><tr><td>2026-06</td><td>33</td><td>70</td><td>$7,126.35</td><td>$3,962.35</td><td>$215.95</td></tr></tbody></table></div></div><div id="panel-category_margin" class="sql-panel" role="tabpanel" hidden><p class="sql-desc">Ranks product categories by revenue and shows gross profit margin percentage.</p><pre class="sql-code"><code>SELECT
+    category,
+    COUNT(*) AS orders,
+    SUM(quantity) AS units_sold,
+    ROUND(SUM(revenue), 2) AS total_revenue,
+    ROUND(SUM(gross_profit), 2) AS gross_profit,
+    ROUND((SUM(gross_profit) / NULLIF(SUM(revenue), 0)) * 100.0, 1) AS margin_pct
+FROM orders
+GROUP BY category
+ORDER BY total_revenue DESC;</code></pre><div class="table-wrap"><table class="data-table"><thead><tr><th>Category</th><th>Orders</th><th>Units Sold</th><th>Total Revenue</th><th>Gross Profit</th><th>Margin Pct</th></tr></thead><tbody><tr><td>Electronics</td><td>34</td><td>68</td><td>$14,006.90</td><td>$6,382.90</td><td>45.6%</td></tr><tr><td>Workspace</td><td>40</td><td>90</td><td>$6,711.50</td><td>$3,861.50</td><td>57.5%</td></tr><tr><td>Software</td><td>19</td><td>38</td><td>$4,580.25</td><td>$3,922.25</td><td>85.6%</td></tr><tr><td>Ergonomics</td><td>17</td><td>38</td><td>$3,473.60</td><td>$1,921.60</td><td>55.3%</td></tr><tr><td>Accessories</td><td>22</td><td>43</td><td>$2,552.80</td><td>$1,498.80</td><td>58.7%</td></tr></tbody></table></div></div><div id="panel-top_products" class="sql-panel" role="tabpanel" hidden><p class="sql-desc">Identifies highest-performing SKUs by total revenue, units sold, and average unit price.</p><pre class="sql-code"><code>SELECT
+    product,
+    category,
+    SUM(quantity) AS units_sold,
+    ROUND(AVG(unit_price), 2) AS avg_unit_price,
+    ROUND(SUM(revenue), 2) AS total_revenue,
+    ROUND(SUM(gross_profit), 2) AS gross_profit
+FROM orders
+GROUP BY product, category
+ORDER BY total_revenue DESC
+LIMIT 8;</code></pre><div class="table-wrap"><table class="data-table"><thead><tr><th>Product</th><th>Category</th><th>Units Sold</th><th>Avg Unit Price</th><th>Total Revenue</th><th>Gross Profit</th></tr></thead><tbody><tr><td>4K USB-C Monitor 27&quot;</td><td>Electronics</td><td>20</td><td>$338.53</td><td>$6,770.60</td><td>$2,570.60</td></tr><tr><td>Noise-Canceling Headset</td><td>Electronics</td><td>28</td><td>$178.25</td><td>$5,029.90</td><td>$2,565.90</td></tr><tr><td>Pro Mechanical Keyboard</td><td>Workspace</td><td>24</td><td>$127.39</td><td>$3,044.40</td><td>$1,556.40</td></tr><tr><td>Workflow Automation Pro</td><td>Software</td><td>18</td><td>$145.28</td><td>$2,659.65</td><td>$2,281.65</td></tr><tr><td>Webcam 1440p Autofocus</td><td>Electronics</td><td>20</td><td>$110.13</td><td>$2,206.40</td><td>$1,246.40</td></tr><tr><td>Smart Standing Desk Mat</td><td>Ergonomics</td><td>33</td><td>$63.31</td><td>$2,086.40</td><td>$1,294.40</td></tr><tr><td>LED Monitor Light Bar</td><td>Workspace</td><td>36</td><td>$57.91</td><td>$2,076.80</td><td>$1,284.80</td></tr><tr><td>Cloud Backup Suite (1Y)</td><td>Software</td><td>20</td><td>$96.75</td><td>$1,920.60</td><td>$1,640.60</td></tr></tbody></table></div></div><div id="panel-regional_share" class="sql-panel" role="tabpanel" hidden><p class="sql-desc">Computes regional order volume, total revenue, and percentage share of global sales.</p><pre class="sql-code"><code>SELECT
+    region,
+    COUNT(*) AS orders,
+    ROUND(SUM(revenue), 2) AS total_revenue,
+    ROUND(SUM(gross_profit), 2) AS gross_profit,
+    ROUND(
+        SUM(revenue) * 100.0 / (SELECT SUM(revenue) FROM orders),
+        1
+    ) AS revenue_share_pct
+FROM orders
+GROUP BY region
+ORDER BY total_revenue DESC;</code></pre><div class="table-wrap"><table class="data-table"><thead><tr><th>Region</th><th>Orders</th><th>Total Revenue</th><th>Gross Profit</th><th>Revenue Share Pct</th></tr></thead><tbody><tr><td>North America</td><td>42</td><td>$11,027.65</td><td>$6,295.65</td><td>$35.20</td></tr><tr><td>Europe</td><td>38</td><td>$8,716.90</td><td>$5,038.90</td><td>$27.80</td></tr><tr><td>Middle East</td><td>22</td><td>$5,523.65</td><td>$2,637.65</td><td>$17.60</td></tr><tr><td>Asia-Pacific</td><td>25</td><td>$5,049.25</td><td>$3,035.25</td><td>$16.10</td></tr><tr><td>Unspecified</td><td>5</td><td>$1,007.60</td><td>$579.60</td><td>$3.20</td></tr></tbody></table></div></div><div id="panel-repeat_customers" class="sql-panel" role="tabpanel" hidden><p class="sql-desc">Highlights loyal buyers with 6+ orders ranked by total spend and profit contribution.</p><pre class="sql-code"><code>SELECT
+    customer_name,
+    customer_email,
+    COUNT(*) AS order_count,
+    SUM(quantity) AS total_units,
+    ROUND(SUM(revenue), 2) AS lifetime_value,
+    ROUND(AVG(revenue), 2) AS avg_order_value
+FROM orders
+GROUP BY customer_name, customer_email
+HAVING COUNT(*) &gt;= 6
+ORDER BY lifetime_value DESC
+LIMIT 10;</code></pre><div class="table-wrap"><table class="data-table"><thead><tr><th>Customer Name</th><th>Customer Email</th><th>Order Count</th><th>Total Units</th><th>Lifetime Value</th><th>Avg Order Value</th></tr></thead><tbody><tr><td>Ava Patel</td><td>ava.patel@northstar.io</td><td>12</td><td>30</td><td>$4,265.90</td><td>$355.49</td></tr><tr><td>Maya Nair</td><td>maya.nair@kinetix.in</td><td>11</td><td>31</td><td>$3,497.95</td><td>$318.00</td></tr><tr><td>Elena Conti</td><td>elena.c@studiolumen.it</td><td>14</td><td>26</td><td>$3,097.10</td><td>$221.22</td></tr><tr><td>Noah Williams</td><td>noah.w@cobaltlabs.io</td><td>9</td><td>24</td><td>$2,880.25</td><td>$320.03</td></tr><tr><td>Hannah Kim</td><td>hannah.k@seoulstack.kr</td><td>9</td><td>23</td><td>$2,535.80</td><td>$281.76</td></tr><tr><td>Liam Chen</td><td>liam.chen@brightgrid.co</td><td>10</td><td>23</td><td>$2,448.15</td><td>$244.81</td></tr><tr><td>Chloe Martin</td><td>chloe.m@riviera-ops.fr</td><td>9</td><td>23</td><td>$1,847.30</td><td>$205.26</td></tr><tr><td>Sofia Morales</td><td>sofia.m@verdeops.com</td><td>7</td><td>12</td><td>$1,562.30</td><td>$223.19</td></tr><tr><td>Oliver Grant</td><td>oliver.g@peakstudio.co.uk</td><td>7</td><td>12</td><td>$1,468.70</td><td>$209.81</td></tr><tr><td>Daniel Ross</td><td>daniel.r@bluecreek.us</td><td>6</td><td>14</td><td>$1,259.00</td><td>$209.83</td></tr></tbody></table></div></div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Built by <strong style="color:var(--text)">Kartik Basrani</strong> · Freelance Data Cleaning, Python &amp; SQL Specialist</span>
+      <span class="mono">Generated 2026-12-20 12:12:43 · Zero external dependencies</span>
+    </footer>
+  </main>
+
+  <div id="chart-tooltip" class="tooltip" role="tooltip" aria-hidden="true"></div>
+  <script>
+    const tooltip = document.getElementById('chart-tooltip');
+    document.querySelectorAll('[data-tooltip]').forEach((el) => {
+      el.addEventListener('pointerenter', (e) => {
+        tooltip.textContent = el.getAttribute('data-tooltip');
+        tooltip.classList.add('visible');
+        tooltip.setAttribute('aria-hidden', 'false');
+        moveTip(e);
+      });
+      el.addEventListener('pointermove', moveTip);
+      el.addEventListener('pointerleave', () => {
+        tooltip.classList.remove('visible');
+        tooltip.setAttribute('aria-hidden', 'true');
+      });
+    });
+    function moveTip(e) {
+      const pad = 14;
+      let left = e.clientX + pad;
+      let top = e.clientY + pad;
+      if (left + 300 > window.innerWidth) left = e.clientX - 300 - pad;
+      if (top + 80 > window.innerHeight) top = e.clientY - 70;
+      tooltip.style.left = left + 'px';
+      tooltip.style.top = top + 'px';
+    }
+
+    const tabs = document.querySelectorAll('.sql-tab');
+    const panels = document.querySelectorAll('.sql-panel');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-tab');
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach((p) => {
+          p.hidden = p.id !== 'panel-' + target;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

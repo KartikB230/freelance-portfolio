@@ -1,0 +1,148 @@
+order_id,order_date,customer_name,customer_email,region,channel,product,category,quantity,unit_price,unit_cost,status
+ORD-9905,2026-05-22,Owen Blake,owen@blake.co,Middle East,Email Campaign,Ergonomic Mesh Chair,Ergonomics,1,-$289.00,152.00,Refunded
+ORD-1006,2026-06-01,Maya Nair,maya.nair@kinetix.in,Middle East,Partner Referral,Pro Mechanical Keyboard,Workspace,5,$129.00,62.00,Completed
+ORD-1093,"May 25, 2026",Daniel Ross,daniel.r@bluecreek.us,ASIA-PACIFIC,Direct Web,Aluminum Laptop Stand,Workspace,5,€48.60,$19.00,Completed
+ORD-1112,10/05/2026,Arjun Mehta,ARJUN.MEHTA@FINPULSE.IN, North America ,Direct Web,Aluminum Laptop Stand,Workspace,1,  54.00  ,19.00,Shipped
+ORD-1007,"Feb 05, 2026",ETHAN BROOKS,ethan.b@harborline.com,EUROPE,Email Campaign,Aluminum Laptop Stand,Workspace,1,  54.00  ,19.00,Completed
+ORD-1064,2026-06-07,Ava Patel,ava.patel@northstar.io,  north america  ,Marketplace,Noise-Canceling Headset,Electronics,3,$187.95,88.00,Completed
+ORD-1076,06-13-2026,Elena Conti,elena.c@studiolumen.it, North America ,Email Campaign,Webcam 1440p Autofocus,Electronics,1,€112.00,$48.00,Completed
+ORD-1094,"Jan 12, 2026",Daniel Ross,,  asia-pacific  ,Email Campaign,Wireless Vertical Mouse,Accessories,1,USD 44.10,$18.00,Shipped
+ORD-1115,2026-03-23,Chloe Martin,CHLOE.M@RIVIERA-OPS.FR, North America ,Email Campaign,Wireless Vertical Mouse,Accessories,2,$46.55,$18.00,Shipped
+ORD-1099,05-02-2026, Chloe Martin ,CHLOE.M@RIVIERA-OPS.FR,Europe,Direct Web,LED Monitor Light Bar,workspace,2,USD 59.00,$22.00,Shipped
+ORD-1111,2026-05-21,Maya Nair,MAYA.NAIR@KINETIX.IN,North America,Direct Web,"4K USB-C Monitor 27""",Electronics,3,USD 349.00,210.00,Completed
+ORD-1008,03-26-2026,Hannah Kim,hannah.k@seoulstack.kr,  north america  ,Partner Referral,Webcam 1440p Autofocus,electronics,4,$112.00,$48.00,Completed
+ORD-1081,2026-05-19,Noah Williams,noah.w@cobaltlabs.io,ASIA-PACIFIC,Direct Web,10-in-1 Thunderbolt Hub,Accessories,2,  89.00  ,$38.00,Completed
+ORD-1011,2026-06-24, Lucas Meyer ,LUCAS.MEYER@ALPENFLOW.DE,  middle east  ,Marketplace,Aluminum Laptop Stand,Workspace,1,$54.00,$19.00,Shipped
+ORD-1001,11/03/2026,Elena Conti,elena.c@studiolumen.it,North America,Email Campaign,Smart Standing Desk Mat,Ergonomics,3,USD 67.20,24.00,Shipped
+ORD-1037,18/03/2026, Ethan Brooks ,ethan.b@harborline.com,Asia-Pacific,Partner Referral,Smart Standing Desk Mat,Ergonomics,1,$64.00,$24.00,Completed
+ORD-1125,"May 23, 2026",  daniel ross  ,daniel.r@bluecreek.us, Europe ,Partner Referral,10-in-1 Thunderbolt Hub,Accessories,3,84.55,$38.00,Completed
+ORD-1010,2026-04-28,NOAH WILLIAMS,noah.w@cobaltlabs.io,Asia-Pacific,Direct Web,Aluminum Laptop Stand,Workspace,4,  54.00  ,19.00,Shipped
+ORD-1072,07/01/2026, Liam Chen ,liam.chen@brightgrid.co,ASIA-PACIFIC,Direct Web,Aluminum Laptop Stand,Workspace,2,USD 48.60,19.00,Completed
+ORD-1032,03/03/2026,Arjun Mehta,, Europe ,Partner Referral,Wireless Vertical Mouse,Accessories,1,€49.00,18.00,Completed
+ORD-1061,2026-04-21,ETHAN BROOKS,ethan.b@harborline.com,Middle East,Email Campaign,Webcam 1440p Autofocus,Electronics,1,100.80,$48.00,Completed
+ORD-1113,2026-03-26,Zara Ahmed,zara.a@meridiantech.ae,Europe,Email Campaign,Workflow Automation Pro,Software,1,$134.10,21.00,Shipped
+ORD-9903,2026-04-09,Victor Hale,victor@haledev.com,Europe,Partner Referral,Workflow Automation Pro,Software,2,TBD,21.00,Hold
+ORD-1117,12/05/2026, SOFIA MORALES ,sofia.m@verdeops.com,Middle East,Partner Referral,10-in-1 Thunderbolt Hub,Accessories,1,$93.45,38.00,Shipped
+ORD-1013,04-11-2026,Elena Conti,elena.c@studiolumen.it,Europe,Marketplace,Noise-Canceling Headset,electronics,1,187.95,88.00,Completed
+ORD-1104,07/01/2026,Hannah Kim,hannah.k@seoulstack.kr,North America,Direct Web,Aluminum Laptop Stand,Workspace,2,54.00,$19.00,Completed
+ORD-1127,05-10-2026, Ava Patel ,ava.patel@northstar.io,North America,Email Campaign,Wireless Vertical Mouse,Accessories,2,$46.55,$18.00,Completed
+ORD-1016,06-11-2026,Zara Ahmed,zara.a@meridiantech.ae,North America,Email Campaign,Cloud Backup Suite (1Y),software,1,99.00,$14.00,Completed
+ORD-1055,02-09-2026, ELENA CONTI ,elena.c@studiolumen.it,North America,Email Campaign,Smart Standing Desk Mat,Ergonomics,1,USD 67.20,24.00,Completed
+ORD-1062,05-20-2026,OLIVER GRANT,oliver.g@peakstudio.co.uk,  north america  ,Direct Web,Aluminum Laptop Stand,Workspace,1,USD 56.70,$19.00,Completed
+ORD-1039,29/03/2026,MAYA NAIR,maya.nair@kinetix.in,  europe  ,Partner Referral,Wireless Vertical Mouse,accessories,4,$46.55,18.00,Completed
+ORD-1019,2026-04-27, Hannah Kim ,hannah.k@seoulstack.kr,MIDDLE EAST,Marketplace,Wireless Vertical Mouse,Accessories,1,$46.55,$18.00,Completed
+ORD-1012,21/05/2026,Sofia Morales,sofia.m@verdeops.com,  asia-pacific  ,Partner Referral,Noise-Canceling Headset,Electronics,4,  179.00  ,$88.00,Completed
+ORD-1085,2026-06-09, Ethan Brooks ,ethan.b@harborline.com,MIDDLE EAST,Email Campaign,10-in-1 Thunderbolt Hub,Accessories,1,USD 89.00,38.00,Completed
+ORD-1056,2026-06-17,LIAM CHEN,LIAM.CHEN@BRIGHTGRID.CO,North America,Marketplace,LED Monitor Light Bar,Workspace,1,$59.00,22.00,Shipped
+ORD-1038,2026-02-26,  priya sharma  ,priya.s@orbitdata.in,North America,Direct Web,Noise-Canceling Headset,Electronics,3,$179.00,$88.00,Shipped
+ORD-1003,2026-06-22,  priya sharma  ,priya.s@orbitdata.in,  europe  ,Marketplace,Smart Standing Desk Mat,Ergonomics,1,USD 64.00,24.00,Completed
+ORD-1131,2026-02-20, Maya Nair ,MAYA.NAIR@KINETIX.IN,Middle East,Partner Referral,Pro Mechanical Keyboard,Workspace,2,USD 129.00,62.00,Completed
+ORD-1123,14/06/2026, PRIYA SHARMA ,priya.s@orbitdata.in,Europe,Email Campaign,LED Monitor Light Bar,Workspace,2,59.00,22.00,Completed
+ORD-1046,"Jun 21, 2026",Oliver Grant,oliver.g@peakstudio.co.uk,North America,Partner Referral,Wireless Vertical Mouse,Accessories,1,USD 49.00,18.00,Completed
+ORD-1095,2026-05-18,Ethan Brooks,ethan.b@harborline.com,  europe  ,Marketplace,Cloud Backup Suite (1Y),Software,1,USD 99.00,14.00,Shipped
+ORD-1126,2026-06-16,Sofia Morales,SOFIA.M@VERDEOPS.COM, Middle East ,Direct Web,Pro Mechanical Keyboard,Workspace,1,€135.45,62.00,Completed
+ORD-1053,2026-03-28, PRIYA SHARMA ,priya.s@orbitdata.in,Middle East,Marketplace,Aluminum Laptop Stand,Workspace,2,€54.00,19.00,Shipped
+ORD-1109,2026-02-04,Oliver Grant,oliver.g@peakstudio.co.uk,   ,Marketplace,Wireless Vertical Mouse,Accessories,1,$49.00,$18.00,Shipped
+ORD-1098,02-16-2026,  lucas meyer  ,lucas.meyer@alpenflow.de,North America,Email Campaign,Noise-Canceling Headset,Electronics,3,179.00,88.00,Completed
+ORD-1087,05-09-2026,Noah Williams,noah.w@cobaltlabs.io,North America,Direct Web,Workflow Automation Pro,Software,4,$149.00,$21.00,Completed
+ORD-1097,"Apr 06, 2026",  arjun mehta  ,arjun.mehta@finpulse.in,North America,Partner Referral,Noise-Canceling Headset,Electronics,1,$187.95,88.00,Completed
+ORD-1100,18/02/2026, AVA PATEL ,ava.patel@northstar.io,Asia-Pacific,Marketplace,Pro Mechanical Keyboard,Workspace,5,$129.00,$62.00,Shipped
+ORD-1082,04-07-2026, Maya Nair ,MAYA.NAIR@KINETIX.IN,North America,Marketplace,LED Monitor Light Bar,Workspace,1,$59.00,22.00,Shipped
+ORD-1053,2026-03-28,Priya Sharma,priya.s@orbitdata.in,Middle East,Marketplace,Aluminum Laptop Stand,Workspace,2,€54.00,19.00,Shipped
+ORD-1021,05-24-2026, Elena Conti ,elena.c@studiolumen.it,,Partner Referral,Webcam 1440p Autofocus,Electronics,2,$106.40,48.00,Completed
+ORD-1058,"Feb 22, 2026",Sofia Morales,sofia.m@verdeops.com,  asia-pacific  ,Partner Referral,Wireless Vertical Mouse,Accessories,3,$44.10,18.00,Completed
+ORD-1052,2026-04-18,CHLOE MARTIN,CHLOE.M@RIVIERA-OPS.FR,Europe,Direct Web,Smart Standing Desk Mat,Ergonomics,1,  64.00  ,24.00,Completed
+ORD-9906,2026-06-11,Clara Novak,clara@novak.eu,Europe,Marketplace,10-in-1 Thunderbolt Hub,Accessories,abc,$89.00,38.00,Error
+ORD-1020,04-14-2026,Zara Ahmed,zara.a@meridiantech.ae,Asia-Pacific,Direct Web,Cloud Backup Suite (1Y),Software,2,94.05,14.00,Completed
+ORD-1023,22/04/2026,  lucas meyer  ,lucas.meyer@alpenflow.de,Europe,Email Campaign,Wireless Vertical Mouse,accessories,4,  44.10  ,18.00,Completed
+ORD-1084,2026-05-17,Liam Chen,liam.chen@brightgrid.co,   ,Direct Web,Pro Mechanical Keyboard,Workspace,2,USD 135.45,$62.00,Completed
+ORD-1045,2026-06-05,Maya Nair,maya.nair@kinetix.in,ASIA-PACIFIC,Partner Referral,Wireless Vertical Mouse,Accessories,2,€51.45,18.00,Completed
+ORD-1122,21/01/2026, Ava Patel ,AVA.PATEL@NORTHSTAR.IO,  europe  ,Email Campaign,"4K USB-C Monitor 27""",Electronics,2,  349.00  ,210.00,Completed
+ORD-1049,2026-04-22,  noah williams  ,NOAH.W@COBALTLABS.IO,  europe  ,Direct Web,LED Monitor Light Bar,Workspace,1,  59.00  ,22.00,Completed
+ORD-1110,01-02-2026, Maya Nair ,maya.nair@kinetix.in,Asia-Pacific,Marketplace,Aluminum Laptop Stand,Workspace,3,€54.00,$19.00,Completed
+ORD-1031,"Jan 26, 2026",AVA PATEL,ava.patel@northstar.io, Europe ,Marketplace,Cloud Backup Suite (1Y),Software,1,$103.95,$14.00,Completed
+ORD-1092,2026-02-25,Arjun Mehta,arjun.mehta@finpulse.in,North America,Direct Web,Aluminum Laptop Stand,Workspace,2,€56.70,19.00,Completed
+ORD-1068,05-16-2026,ZARA AHMED,zara.a@meridiantech.ae,Europe,Direct Web,Ergonomic Mesh Chair,Ergonomics,1,USD 289.00,152.00,Completed
+ORD-1120,11/04/2026,  hannah kim  ,HANNAH.K@SEOULSTACK.KR,  north america  ,Marketplace,Noise-Canceling Headset,Electronics,1,USD 170.05,88.00,Completed
+ORD-1105,2026-06-05,Daniel Ross,daniel.r@bluecreek.us,Europe,Direct Web,LED Monitor Light Bar,Workspace,2,59.00,22.00,Completed
+ORD-1047,05-02-2026,  hannah kim  ,hannah.k@seoulstack.kr,  north america  ,Partner Referral,"4K USB-C Monitor 27""",Electronics,3,349.00,$210.00,Shipped
+ORD-1063,01-07-2026,Ava Patel,ava.patel@northstar.io,North America,Marketplace,Workflow Automation Pro,Software,4,  156.45  ,21.00,Completed
+ORD-1123,14/06/2026,Priya Sharma,priya.s@orbitdata.in,Europe,Email Campaign,LED Monitor Light Bar,Workspace,2,59.00,22.00,Completed
+ORD-1070,"Jun 10, 2026",Arjun Mehta,arjun.mehta@finpulse.in,Asia-Pacific,Partner Referral,Pro Mechanical Keyboard,workspace,3,USD 122.55,62.00,Completed
+ORD-1108,"Apr 12, 2026",ZARA AHMED,zara.a@meridiantech.ae,Europe,Marketplace,Cloud Backup Suite (1Y),Software,1,€99.00,$14.00,Completed
+ORD-1004,2026-03-19,Elena Conti,elena.c@studiolumen.it,North America,Marketplace,Smart Standing Desk Mat,Ergonomics,4,$57.60,24.00,Shipped
+ORD-1083,2026-05-16, Elena Conti ,ELENA.C@STUDIOLUMEN.IT,  asia-pacific  ,Marketplace,LED Monitor Light Bar,Workspace,1,€59.00,22.00,Completed
+ORD-1069,20/06/2026,  maya nair  ,maya.nair@kinetix.in,Europe,Direct Web,Webcam 1440p Autofocus,Electronics,3,€106.40,$48.00,Completed
+ORD-1060,03/01/2026,AVA PATEL,ava.patel@northstar.io, North America ,Email Campaign,Webcam 1440p Autofocus,Electronics,2,$112.00,48.00,Completed
+ORD-1035,01-31-2026,Lucas Meyer,lucas.meyer@alpenflow.de,EUROPE,Direct Web,Smart Standing Desk Mat,ergonomics,1,$60.80,24.00,Shipped
+ORD-9902,not-a-date,Samira Rao,samira@demo.io,Asia-Pacific,Marketplace,Pro Mechanical Keyboard,Workspace,1,$129.00,62.00,Pending
+ORD-1117,12/05/2026,Sofia Morales,sofia.m@verdeops.com,Middle East,Partner Referral,10-in-1 Thunderbolt Hub,Accessories,1,$93.45,38.00,Shipped
+ORD-1030,13/04/2026,Maya Nair,maya.nair@kinetix.in,Asia-Pacific,Partner Referral,Pro Mechanical Keyboard,Workspace,4,122.55,$62.00,Completed
+ORD-1027,2026-01-24,Chloe Martin,chloe.m@riviera-ops.fr,  europe  ,Email Campaign,LED Monitor Light Bar,workspace,4,€59.00,22.00,Completed
+ORD-1036,01-04-2026,Hannah Kim,HANNAH.K@SEOULSTACK.KR, Asia-Pacific ,Email Campaign,Smart Standing Desk Mat,ergonomics,3,64.00,24.00,Completed
+ORD-1080,2026-01-24,Elena Conti,elena.c@studiolumen.it,Europe,Partner Referral,Noise-Canceling Headset,Electronics,4,€179.00,88.00,Completed
+ORD-1077,24/06/2026,Priya Sharma,priya.s@orbitdata.in,Europe,Email Campaign,Wireless Vertical Mouse,Accessories,1,USD 46.55,18.00,Completed
+ORD-1124,25/04/2026,NOAH WILLIAMS,noah.w@cobaltlabs.io,Middle East,Partner Referral,10-in-1 Thunderbolt Hub,accessories,1,€80.10,38.00,Completed
+ORD-1118,27/05/2026,  ava patel  ,AVA.PATEL@NORTHSTAR.IO,North America,Email Campaign,Cloud Backup Suite (1Y),Software,3,$99.00,14.00,Completed
+ORD-1042,2026-05-06,AVA PATEL,ava.patel@northstar.io,NORTH AMERICA,Email Campaign,Webcam 1440p Autofocus,Electronics,1,100.80,$48.00,Completed
+ORD-1078,21/06/2026,Liam Chen,liam.chen@brightgrid.co,Middle East,Marketplace,LED Monitor Light Bar,Workspace,5,53.10,$22.00,Completed
+ORD-1107,2026-06-23,Ethan Brooks,ETHAN.B@HARBORLINE.COM,Middle East,Email Campaign,Wireless Vertical Mouse,Accessories,3,USD 49.00,$18.00,Completed
+ORD-1071,2026-05-02,OLIVER GRANT,oliver.g@peakstudio.co.uk,NORTH AMERICA,Direct Web,"4K USB-C Monitor 27""",Electronics,2,$349.00,210.00,Completed
+ORD-1025,03-24-2026,Ethan Brooks,ethan.b@harborline.com,ASIA-PACIFIC,Partner Referral,Webcam 1440p Autofocus,Electronics,1,117.60,48.00,Completed
+ORD-1021,05-24-2026, ELENA CONTI ,elena.c@studiolumen.it,,Partner Referral,Webcam 1440p Autofocus,Electronics,2,$106.40,48.00,Completed
+ORD-1051,2026-01-23, Ava Patel ,ava.patel@northstar.io,Europe,Marketplace,Ergonomic Mesh Chair,Ergonomics,2,260.10,$152.00,Completed
+ORD-1059,22/04/2026,Ethan Brooks,ethan.b@harborline.com,Asia-Pacific,Marketplace,10-in-1 Thunderbolt Hub,Accessories,1,USD 93.45,$38.00,Completed
+ORD-1009,2026-05-23,Elena Conti,ELENA.C@STUDIOLUMEN.IT,MIDDLE EAST,Marketplace,LED Monitor Light Bar,Workspace,1,$59.00,22.00,Completed
+ORD-1048,2026-06-25,ELENA CONTI,ELENA.C@STUDIOLUMEN.IT,  europe  ,Direct Web,LED Monitor Light Bar,Workspace,2,USD 61.95,22.00,Shipped
+ORD-1014,2026-03-08,LIAM CHEN,liam.chen@brightgrid.co, North America ,Partner Referral,LED Monitor Light Bar,Workspace,2,  61.95  ,22.00,Completed
+ORD-1100,18/02/2026,Ava Patel,ava.patel@northstar.io,Asia-Pacific,Marketplace,Pro Mechanical Keyboard,Workspace,5,$129.00,$62.00,Shipped
+ORD-1121,2026-06-06,Liam Chen,liam.chen@brightgrid.co,North America,Partner Referral,LED Monitor Light Bar,workspace,1,USD 53.10,22.00,Completed
+ORD-1015,"Mar 13, 2026",Priya Sharma,priya.s@orbitdata.in, North America ,Marketplace,Smart Standing Desk Mat,Ergonomics,4,USD 64.00,24.00,Completed
+ORD-1005,25/03/2026,  liam chen  ,liam.chen@brightgrid.co,  middle east  ,Partner Referral,Aluminum Laptop Stand,Workspace,3,€54.00,19.00,Completed
+ORD-1050,09/02/2026,Ethan Brooks,ethan.b@harborline.com,North America,Marketplace,Smart Standing Desk Mat,Ergonomics,1,64.00,24.00,Completed
+ORD-1041,"May 31, 2026",Sofia Morales,sofia.m@verdeops.com,North America,Marketplace,"4K USB-C Monitor 27""",Electronics,1,€314.10,$210.00,Completed
+ORD-1073,2026-04-02, ELENA CONTI ,elena.c@studiolumen.it,  north america  ,Marketplace,LED Monitor Light Bar,Workspace,2,€53.10,$22.00,Completed
+ORD-1033,21/03/2026,Zara Ahmed,zara.a@meridiantech.ae,  europe  ,Partner Referral,Cloud Backup Suite (1Y),Software,2,€89.10,$14.00,Completed
+ORD-1028,25/02/2026,Liam Chen,LIAM.CHEN@BRIGHTGRID.CO,North America,Email Campaign,LED Monitor Light Bar,Workspace,2,61.95,22.00,Shipped
+ORD-1044,"Jun 09, 2026",HANNAH KIM,hannah.k@seoulstack.kr,  middle east  ,Direct Web,Smart Standing Desk Mat,Ergonomics,5,USD 64.00,24.00,Completed
+ORD-1057,2026-01-13,Lucas Meyer,LUCAS.MEYER@ALPENFLOW.DE,North America,Email Campaign,Noise-Canceling Headset,Electronics,1,$161.10,88.00,Shipped
+ORD-1043,2026-06-27, Maya Nair ,maya.nair@kinetix.in,  europe  ,Email Campaign,LED Monitor Light Bar,Workspace,3,  59.00  ,$22.00,Shipped
+ORD-1128,04-06-2026, ARJUN MEHTA ,arjun.mehta@finpulse.in,Asia-Pacific,Email Campaign,Workflow Automation Pro,software,1,  134.10  ,21.00,Completed
+ORD-1103,2026-05-23,  hannah kim  ,hannah.k@seoulstack.kr,NORTH AMERICA,Marketplace,LED Monitor Light Bar,Workspace,2,$53.10,22.00,Completed
+ORD-1102,2026-05-25,Oliver Grant,oliver.g@peakstudio.co.uk,North America,Partner Referral,Smart Standing Desk Mat,Ergonomics,4,USD 67.20,$24.00,Completed
+ORD-1101,2026-01-28,  noah williams  ,noah.w@cobaltlabs.io,Europe,Partner Referral,Noise-Canceling Headset,electronics,4,USD 179.00,$88.00,Completed
+ORD-1029,2026-04-01,Chloe Martin,chloe.m@riviera-ops.fr, Asia-Pacific ,Marketplace,LED Monitor Light Bar,Workspace,1,  53.10  ,22.00,Completed
+ORD-1114,10/04/2026,  sofia morales  ,sofia.m@verdeops.com,Europe,Marketplace,Webcam 1440p Autofocus,Electronics,1,€112.00,$48.00,Completed
+ORD-1066,2026-06-24,Hannah Kim,hannah.k@seoulstack.kr,  asia-pacific  ,Partner Referral,Wireless Vertical Mouse,Accessories,2,USD 49.00,$18.00,Completed
+ORD-1089,01-27-2026,OLIVER GRANT,oliver.g@peakstudio.co.uk,  north america  ,Partner Referral,Webcam 1440p Autofocus,Electronics,2,$117.60,48.00,Completed
+ORD-1040,05/03/2026,LUCAS MEYER,lucas.meyer@alpenflow.de,Middle East,Email Campaign,Noise-Canceling Headset,Electronics,1,  161.10  ,88.00,Completed
+ORD-1026,2026-06-23,Arjun Mehta,arjun.mehta@finpulse.in,N/A,Direct Web,Cloud Backup Suite (1Y),Software,1,$99.00,$14.00,Completed
+ORD-1096,"May 12, 2026",Chloe Martin,chloe.m@riviera-ops.fr,Europe,Partner Referral,Workflow Automation Pro,Software,3,  149.00  ,$21.00,Completed
+ORD-1034,"Jun 06, 2026",Sofia Morales,SOFIA.M@VERDEOPS.COM,ASIA-PACIFIC,Marketplace,LED Monitor Light Bar,Workspace,1,59.00,22.00,Shipped
+ORD-1086,2026-05-13,Daniel Ross,daniel.r@bluecreek.us,  europe  ,Direct Web,Webcam 1440p Autofocus,Electronics,1,€112.00,$48.00,Shipped
+ORD-1128,04-06-2026,  arjun mehta  ,arjun.mehta@finpulse.in,Asia-Pacific,Email Campaign,Workflow Automation Pro,software,1,  134.10  ,21.00,Completed
+ORD-1130,2026-03-23,Liam Chen,liam.chen@brightgrid.co,  middle east  ,Partner Referral,"4K USB-C Monitor 27""",Electronics,3,USD 331.55,210.00,Completed
+ORD-1088,06-09-2026,Elena Conti,elena.c@studiolumen.it,  europe  ,Direct Web,Ergonomic Mesh Chair,Ergonomics,2,$289.00,152.00,Shipped
+ORD-9904,2026-03-18,Nina Park,nina@parkops.io,North America,Direct Web,Wireless Vertical Mouse,Accessories,0,$49.00,18.00,Cancelled
+ORD-1018,2026-05-09,Chloe Martin,CHLOE.M@RIVIERA-OPS.FR,Asia-Pacific,Marketplace,Cloud Backup Suite (1Y),software,3,89.10,14.00,Shipped
+ORD-1054,2026-06-22,Ava Patel,ava.patel@northstar.io,  europe  ,Email Campaign,Aluminum Laptop Stand,Workspace,3,USD 54.00,19.00,Completed
+ORD-1129,2026-06-07,ELENA CONTI,elena.c@studiolumen.it,Europe,Email Campaign,Cloud Backup Suite (1Y),Software,1,  94.05  ,14.00,Completed
+ORD-1106,2026-05-16,  noah williams  ,noah.w@cobaltlabs.io,  middle east  ,Email Campaign,10-in-1 Thunderbolt Hub,accessories,5,USD 80.10,$38.00,Completed
+ORD-1079,06/03/2026,Chloe Martin,chloe.m@riviera-ops.fr,Asia-Pacific,Marketplace,Smart Standing Desk Mat,ergonomics,3,USD 57.60,$24.00,Shipped
+ORD-1017,2026-06-08,Ethan Brooks,,  middle east  ,Email Campaign,"4K USB-C Monitor 27""",electronics,3,USD 314.10,210.00,Completed
+ORD-1074,06-27-2026,AVA PATEL,ava.patel@northstar.io,  north america  ,Partner Referral,Pro Mechanical Keyboard,Workspace,2,$116.10,$62.00,Completed
+ORD-9901,2026-02-14,Test Account,test@invalid,North America,Direct Web,"4K USB-C Monitor 27""",Electronics,-2,$349.00,210.00,Error
+ORD-1127,05-10-2026, AVA PATEL ,ava.patel@northstar.io,North America,Email Campaign,Wireless Vertical Mouse,Accessories,2,$46.55,$18.00,Completed
+ORD-1119,2026-02-22,Liam Chen,liam.chen@brightgrid.co,Europe,Direct Web,Workflow Automation Pro,Software,2,€149.00,$21.00,Shipped
+ORD-1090,21/06/2026,DANIEL ROSS,daniel.r@bluecreek.us,   ,Partner Referral,Noise-Canceling Headset,Electronics,2,€187.95,88.00,Completed
+ORD-1091,11/05/2026,  daniel ross  ,DANIEL.R@BLUECREEK.US,  asia-pacific  ,Email Campaign,Workflow Automation Pro,Software,1,USD 156.45,$21.00,Completed
+ORD-1022,2026-06-04,Chloe Martin,chloe.m@riviera-ops.fr,  north america  ,Direct Web,Cloud Backup Suite (1Y),Software,4,$99.00,14.00,Shipped
+ORD-1067,03-07-2026,Elena Conti,elena.c@studiolumen.it,  middle east  ,Marketplace,"4K USB-C Monitor 27""",Electronics,1,$349.00,210.00,Completed
+ORD-1055,02-09-2026,  elena conti  ,elena.c@studiolumen.it,North America,Email Campaign,Smart Standing Desk Mat,Ergonomics,1,USD 67.20,24.00,Completed
+ORD-1073,2026-04-02,ELENA CONTI,elena.c@studiolumen.it,  north america  ,Marketplace,LED Monitor Light Bar,Workspace,2,€53.10,$22.00,Completed
+ORD-1002,2026-02-07,  oliver grant  ,oliver.g@peakstudio.co.uk,North America,Marketplace,Webcam 1440p Autofocus,Electronics,1,€112.00,48.00,Shipped
+ORD-1075,2026-04-18,Maya Nair,MAYA.NAIR@KINETIX.IN, Middle East ,Partner Referral,Wireless Vertical Mouse,Accessories,1,$51.45,$18.00,Completed
+ORD-1065,25/04/2026,Noah Williams,noah.w@cobaltlabs.io, Europe ,Partner Referral,Workflow Automation Pro,Software,2,$134.10,21.00,Completed
+ORD-1024,2026-04-11,Ethan Brooks,ETHAN.B@HARBORLINE.COM,Europe,Email Campaign,"4K USB-C Monitor 27""",Electronics,1,$314.10,210.00,Completed
+ORD-1116,25/06/2026,PRIYA SHARMA,priya.s@orbitdata.in,Middle East,Partner Referral,Smart Standing Desk Mat,Ergonomics,1,USD 60.80,24.00,Shipped
+ORD-1132,2026-03-25,  noah williams  ,NOAH.W@COBALTLABS.IO,EUROPE,Direct Web,"4K USB-C Monitor 27""",Electronics,1,€366.45,210.00,Completed

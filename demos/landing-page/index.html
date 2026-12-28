@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Dental &amp; Smile Studio — Modern Family &amp; Cosmetic Dentistry</title>
+  <meta name="description" content="Sample high-converting local business landing page built by Kartik Basrani with responsive layout, pricing toggle, native modal booking, and FAQ accordion.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-banner" role="region" aria-label="Portfolio demo notice">
+    <div class="container demo-banner-inner">
+      <span><strong>Live Portfolio Demo</strong> by Kartik Basrani — Conversion Landing Page &amp; UI Build</span>
+      <a href="../../index.html" class="demo-back">← Back to Portfolio</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Apex Dental & Smile Studio home">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="10" fill="#0f4c5c"/>
+          <path d="M16 7c-3.8 0-6.5 2.4-6.5 5.9 0 2.5.9 4.2 1.6 6.7.6 2.2 1 5.4 2.4 5.4 1.1 0 1.4-2.5 2.5-2.5s1.4 2.5 2.5 2.5c1.4 0 1.8-3.2 2.4-5.4.7-2.5 1.6-4.2 1.6-6.7C22.5 9.4 19.8 7 16 7z" stroke="#f8fafc" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-text">Apex Dental <em>Studio</em></span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing Plans</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#location">Hours &amp; Location</a>
+        <button type="button" class="btn btn-cta nav-cta" data-open-booking="Initial Consultation">Book Visit</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow-pill">Accepting New Patients · Same-Week Appointments</span>
+          <h1>Calm, Precision Dentistry Built Around Your Smile.</h1>
+          <p class="hero-sub">
+            Gentle preventive care, invisible aligners, and same-day emergency relief in a bright, anxiety-free studio — with transparent upfront pricing before any treatment begins.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-cta btn-lg" data-open-booking="New Patient Exam &amp; Clean">Book Free Consultation</button>
+            <a href="#pricing" class="btn btn-outline btn-lg">See Transparent Pricing</a>
+          </div>
+          <ul class="trust-list" aria-label="Studio highlights">
+            <li><strong>4.9 / 5</strong> from 640+ patient reviews</li>
+            <li><strong>Digital X-Rays</strong> (80% lower radiation)</li>
+            <li><strong>0% Financing</strong> on aligners &amp; implants</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-card">
+            <svg viewBox="0 0 420 340" class="clinic-svg" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="mintBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#e6f4f1"/>
+                  <stop offset="100%" stop-color="#cfe8e3"/>
+                </linearGradient>
+              </defs>
+              <rect width="420" height="340" rx="24" fill="url(#mintBg)"/>
+              <circle cx="345" cy="70" r="56" fill="#0f4c5c" opacity="0.08"/>
+              <circle cx="64" cy="276" r="44" fill="#c86d3b" opacity="0.1"/>
+              <!-- Stylized clinical card -->
+              <rect x="48" y="54" width="324" height="206" rx="18" fill="#ffffff" stroke="#d5e5e1" stroke-width="1.5"/>
+              <rect x="74" y="82" width="112" height="12" rx="6" fill="#0f4c5c" opacity="0.18"/>
+              <rect x="74" y="106" width="176" height="20" rx="8" fill="#0f4c5c"/>
+              <rect x="74" y="138" width="144" height="10" rx="5" fill="#94a3b8" opacity="0.5"/>
+              <!-- Sparkle tooth badge -->
+              <rect x="278" y="82" width="68" height="68" rx="18" fill="#e6f4f1"/>
+              <path d="M312 96c-8.2 0-14 5.2-14 12.7 0 5.3 1.9 9 3.4 14.3 1.3 4.7 2.2 11.6 5.2 11.6 2.3 0 3-5.3 5.4-5.3s3.1 5.3 5.4 5.3c3 0 3.9-6.9 5.2-11.6 1.5-5.3 3.4-9 3.4-14.3 0-7.5-5.8-12.7-14-12.7z" fill="#0f4c5c"/>
+              <path d="M332 91l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#c86d3b"/>
+              <!-- Mini appointment row -->
+              <rect x="74" y="176" width="272" height="58" rx="12" fill="#f5faf8" stroke="#d5e5e1"/>
+              <circle cx="102" cy="205" r="14" fill="#10b981" opacity="0.2"/>
+              <path d="M96 205l4 4 8-8" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <rect x="128" y="192" width="128" height="10" rx="5" fill="#0f4c5c"/>
+              <rect x="128" y="210" width="94" height="8" rx="4" fill="#64748b" opacity="0.5"/>
+              <rect x="278" y="194" width="52" height="22" rx="11" fill="#c86d3b"/>
+              <text x="304" y="209" text-anchor="middle" fill="#fff" font-size="10" font-family="system-ui, sans-serif" font-weight="700">4:30 PM</text>
+              <!-- Floating pill -->
+              <rect x="116" y="282" width="188" height="34" rx="17" fill="#0f4c5c"/>
+              <text x="210" y="303" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-family="system-ui, sans-serif" font-weight="600">Next Open Slot · Today</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metrics Strip -->
+    <section class="metrics-strip" aria-label="Clinic outcomes">
+      <div class="container metrics-grid">
+        <div><strong>12,500+</strong><span>Smiles cared for</span></div>
+        <div><strong>15 mins</strong><span>Avg. wait time</span></div>
+        <div><strong>4.9 ★</strong><span>Patient satisfaction</span></div>
+        <div><strong>6 Days</strong><span>Evening &amp; Sat hours</span></div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Our Treatments</span>
+          <h2>Complete Dental Care Under One Roof</h2>
+          <p>Modern diagnostics, pain-free techniques, and honest recommendations tailored to your goals.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="svc-icon" aria-hidden="true">✦</div>
+            <h3>Teeth Whitening</h3>
+            <p>In-studio LED whitening that lifts stains up to 6 shades in a single 60-minute appointment with sensitivity shield.</p>
+            <button type="button" class="text-link" data-open-booking="Teeth Whitening">Book Whitening →</button>
+          </article>
+          <article class="service-card">
+            <div class="svc-icon" aria-hidden="true">◈</div>
+            <h3>Clear Aligners</h3>
+            <p>Discreet custom aligner trays planned with 3D digital scans — no messy putty impressions or metal brackets.</p>
+            <button type="button" class="text-link" data-open-booking="Clear Aligners Scan">Book 3D Scan →</button>
+          </article>
+          <article class="service-card">
+            <div class="svc-icon" aria-hidden="true">⬡</div>
+            <h3>Dental Implants</h3>
+            <p>Natural-looking titanium and ceramic restorations engineered for lifelong durability and confident chewing.</p>
+            <button type="button" class="text-link" data-open-booking="Implant Consultation">Ask About Implants →</button>
+          </article>
+          <article class="service-card">
+            <div class="svc-icon" aria-hidden="true">✚</div>
+            <h3>Preventive Checkups</h3>
+            <p>Gentle ultrasonic cleanings, oral cancer screenings, and digital X-rays to catch small issues early.</p>
+            <button type="button" class="text-link" data-open-booking="Routine Checkup &amp; Clean">Schedule Cleaning →</button>
+          </article>
+          <article class="service-card">
+            <div class="svc-icon" aria-hidden="true">⚡</div>
+            <h3>Emergency Care</h3>
+            <p>Same-day relief for toothaches, chipped enamel, or lost crowns with reserved daily urgent-care slots.</p>
+            <button type="button" class="text-link" data-open-booking="Emergency Dental Care">Get Urgent Relief →</button>
+          </article>
+          <article class="service-card">
+            <div class="svc-icon" aria-hidden="true">☺</div>
+            <h3>Pediatric Dentistry</h3>
+            <p>Warm, friendly checkups designed to help kids build lifelong brushing habits without dental fear.</p>
+            <button type="button" class="text-link" data-open-booking="Pediatric Checkup">Book Kids Visit →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing with interactive toggle -->
+    <section id="pricing" class="section section-tint">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Transparent Pricing</span>
+          <h2>No Surprise Bills — Ever.</h2>
+          <p>Switch between pay-per-visit pricing and our Annual Smile Care Plan (saves 20% on every routine package).</p>
+        </div>
+
+        <div class="billing-toggle" role="group" aria-label="Pricing mode">
+          <button type="button" class="toggle-btn is-active" id="btn-standard" aria-pressed="true">Standard Visit</button>
+          <button type="button" class="toggle-btn" id="btn-annual" aria-pressed="false">Annual Care Plan <span>Save 20%</span></button>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>Essential Checkup</h3>
+            <p class="price-desc">Perfect for routine semi-annual maintenance.</p>
+            <div class="price-amount">
+              <strong data-price-std="$89" data-price-annual="$71">$89</strong>
+              <span data-unit-std="/ visit" data-unit-annual="/ visit billed yearly">/ visit</span>
+            </div>
+            <ul class="check-list">
+              <li>Comprehensive oral exam</li>
+              <li>Low-dose digital X-rays</li>
+              <li>Gentle ultrasonic cleaning</li>
+              <li>Personalized care roadmap</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-block" data-open-booking="Essential Checkup Plan">Select Essential</button>
+          </article>
+
+          <article class="price-card featured">
+            <span class="pop-badge">Most Popular</span>
+            <h3>Complete Smile Care</h3>
+            <p class="price-desc">Prevention plus bright cosmetic polish all year.</p>
+            <div class="price-amount">
+              <strong data-price-std="$249" data-price-annual="$199">$249</strong>
+              <span data-unit-std="/ package" data-unit-annual="/ year · save $50">/ package</span>
+            </div>
+            <ul class="check-list">
+              <li>2 exams &amp; cleanings included</li>
+              <li>In-studio express whitening boost</li>
+              <li>3D digital bite &amp; alignment scan</li>
+              <li>Priority same-week booking</li>
+            </ul>
+            <button type="button" class="btn btn-cta btn-block" data-open-booking="Complete Smile Care Plan">Choose Complete Care</button>
+          </article>
+
+          <article class="price-card">
+            <h3>Clear Aligner Starter</h3>
+            <p class="price-desc">Straighter teeth with clear, flexible monthly terms.</p>
+            <div class="price-amount">
+              <strong data-price-std="$149" data-price-annual="$119">$149</strong>
+              <span data-unit-std="/ month (0% APR)" data-unit-annual="/ month w/ plan">/ month (0% APR)</span>
+            </div>
+            <ul class="check-list">
+              <li>Custom 3D smile preview simulation</li>
+              <li>Full set of clear BPA-free trays</li>
+              <li>Remote progress check-ins</li>
+              <li>Final retainer pair included</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-block" data-open-booking="Clear Aligner Starter">Start 3D Preview</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Patient Stories</span>
+          <h2>Trusted by Local Families</h2>
+        </div>
+        <div class="reviews-grid">
+          <blockquote class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>“I avoided dentists for years until Apex. They explained every X-ray on screen, quoted the exact price upfront, and the cleaning was genuinely painless.”</p>
+            <footer><strong>Rhea Deshmukh</strong> · Preventive Care Patient</footer>
+          </blockquote>
+          <blockquote class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>“Finished my clear aligners in 9 months. Booking adjustments took 20 seconds online and I never waited more than 10 minutes.”</p>
+            <footer><strong>Marcus Holloway</strong> · Clear Aligner Patient</footer>
+          </blockquote>
+          <blockquote class="review-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p>“When I chipped a front tooth on a Saturday morning, they fit me in within two hours and matched the color seamlessly. Incredible team.”</p>
+            <footer><strong>Ananya Kulkarni</strong> · Emergency Visit Patient</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion using native exclusive details -->
+    <section id="faq" class="section section-tint">
+      <div class="container container-narrow">
+        <div class="section-head">
+          <span class="kicker">Common Questions</span>
+          <h2>Before Your First Visit</h2>
+        </div>
+        <div class="faq-list">
+          <details name="dental-faq" class="faq-item" open>
+            <summary>Do you accept major dental insurance plans?</summary>
+            <p>Yes — we work with all major PPO insurance providers and file claims electronically on your behalf. No insurance? Our Annual Care Plan covers routine visits at 20% off.</p>
+          </details>
+          <details name="dental-faq" class="faq-item">
+            <summary>How long does a new patient visit take?</summary>
+            <p>Plan for 50–60 minutes. That includes low-dose digital X-rays, a thorough dentist consultation, gentle cleaning, and a clear written treatment summary.</p>
+          </details>
+          <details name="dental-faq" class="faq-item">
+            <summary>Is teeth whitening safe for sensitive teeth?</summary>
+            <p>Yes. We apply a desensitizing mineral barrier before every whitening session and customize LED intensity to keep you completely comfortable.</p>
+          </details>
+          <details name="dental-faq" class="faq-item">
+            <summary>Can I reschedule or cancel my appointment online?</summary>
+            <p>Of course. Just reply to your confirmation email or message us at least 24 hours prior and we will happily move your slot at no charge.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hours & Location -->
+    <section id="location" class="section">
+      <div class="container location-card">
+        <div>
+          <span class="kicker">Visit Our Studio</span>
+          <h2>Ready for a Brighter, Healthier Smile?</h2>
+          <p>420 Maplewood Avenue, Suite 2B · Free patient parking directly behind the building and step-free access.</p>
+          <button type="button" class="btn btn-cta btn-lg" data-open-booking="New Patient Appointment" style="margin-top:1.25rem;">Book Appointment Now</button>
+        </div>
+        <dl class="hours-list">
+          <div><dt>Mon – Thu</dt><dd>8:30 AM – 6:30 PM</dd></div>
+          <div><dt>Friday</dt><dd>8:30 AM – 5:00 PM</dd></div>
+          <div><dt>Saturday</dt><dd>9:00 AM – 2:30 PM</dd></div>
+          <div><dt>Sunday</dt><dd>Emergency On-Call Only</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Apex Dental &amp; Smile Studio (Fictional sample brand for portfolio demonstration).</p>
+      <p>Designed &amp; built by <a href="../../index.html">Kartik Basrani</a> · <a href="tests/landing-page.spec.js" target="_blank" rel="noreferrer">View Playwright Test Suite</a></p>
+    </div>
+  </footer>
+
+  <!-- Native Modal Dialog -->
+  <dialog id="booking-dialog" class="booking-dialog" aria-labelledby="booking-title">
+    <form id="booking-form" class="dialog-body" method="dialog" novalidate>
+      <div class="dialog-head">
+        <div>
+          <span class="kicker">Online Request</span>
+          <h2 id="booking-title">Request an Appointment</h2>
+        </div>
+        <button type="button" class="icon-close" id="close-booking" aria-label="Close appointment dialog">✕</button>
+      </div>
+
+      <div id="booking-fields">
+        <div class="field">
+          <label for="bk-service">Selected Service / Plan</label>
+          <select id="bk-service" name="service" required>
+            <option>Initial Consultation</option>
+            <option>New Patient Exam &amp; Clean</option>
+            <option>Teeth Whitening</option>
+            <option>Clear Aligners Scan</option>
+            <option>Implant Consultation</option>
+            <option>Routine Checkup &amp; Clean</option>
+            <option>Emergency Dental Care</option>
+            <option>Pediatric Checkup</option>
+            <option>Essential Checkup Plan</option>
+            <option>Complete Smile Care Plan</option>
+            <option>Clear Aligner Starter</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="bk-name">Full Name</label>
+            <input id="bk-name" name="name" type="text" required minlength="2" placeholder="Jordan Lee" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="bk-email">Email Address</label>
+            <input id="bk-email" name="email" type="email" required placeholder="jordan@example.com" autocomplete="email">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="bk-date">Preferred Date</label>
+            <input id="bk-date" name="date" type="date" required>
+          </div>
+          <div class="field">
+            <label for="bk-slot">Preferred Time</label>
+            <select id="bk-slot" name="slot" required>
+              <option>Morning (9:00 – 11:30 AM)</option>
+              <option>Midday (12:00 – 2:30 PM)</option>
+              <option>Afternoon (3:00 – 6:00 PM)</option>
+            </select>
+          </div>
+        </div>
+        <p class="form-error" id="booking-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-outline" id="cancel-booking">Cancel</button>
+          <button type="submit" class="btn btn-cta" id="submit-booking">Confirm Demo Request</button>
+        </div>
+      </div>
+
+      <div id="booking-success" class="booking-success" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h3>Request Confirmed (Demo Mode)</h3>
+        <p id="success-summary"></p>
+        <p class="muted-note">In a live client deployment, this form connects directly to Formspree, EmailJS, Google Sheets, or Calendly.</p>
+        <button type="button" class="btn btn-cta" id="done-booking">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

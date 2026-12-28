@@ -1,0 +1,7 @@
+order_id,order_date,customer_name,customer_email,region,channel,product,category,quantity,unit_price,unit_cost,status,quarantine_reason
+ORD-9905,2026-05-22,Owen Blake,owen@blake.co,Middle East,Email Campaign,Ergonomic Mesh Chair,Ergonomics,1,-$289.00,152.00,Refunded,Invalid unit_price: '-$289.00'
+ORD-9903,2026-04-09,Victor Hale,victor@haledev.com,Europe,Partner Referral,Workflow Automation Pro,Software,2,TBD,21.00,Hold,Invalid unit_price: 'TBD'
+ORD-9906,2026-06-11,Clara Novak,clara@novak.eu,Europe,Marketplace,10-in-1 Thunderbolt Hub,Accessories,abc,$89.00,38.00,Error,Non-numeric quantity: 'abc'
+ORD-9902,not-a-date,Samira Rao,samira@demo.io,Asia-Pacific,Marketplace,Pro Mechanical Keyboard,Workspace,1,$129.00,62.00,Pending,Unparseable date: 'not-a-date'
+ORD-9904,2026-03-18,Nina Park,nina@parkops.io,North America,Direct Web,Wireless Vertical Mouse,Accessories,0,$49.00,18.00,Cancelled,Invalid quantity (0 <= 0)
+ORD-9901,2026-02-14,Test Account,test@invalid,North America,Direct Web,"4K USB-C Monitor 27""",Electronics,-2,$349.00,210.00,Error,Invalid quantity (-2 <= 0)
